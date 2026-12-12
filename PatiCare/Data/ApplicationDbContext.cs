@@ -18,4 +18,12 @@ public class ApplicationDbContext(
     public DbSet<Randevu> Randevular { get; set; }
     public DbSet<AsiKaydi> AsiKayitlari { get; set; }
     public DbSet<MuayeneKaydi> MuayeneKayitlari { get; set; }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // Veteriner ve hizmet arasındaki çoktan çoğa ilişki
+        modelBuilder.Entity<VeterinerHizmet>()
+            .HasKey(vh => new { vh.VeterinerId, vh.HizmetId });
+    }
 }

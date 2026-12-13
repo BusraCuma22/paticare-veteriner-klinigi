@@ -101,10 +101,35 @@ public class ApplicationDbContext(
             .OnDelete(DeleteBehavior.Restrict);
 
         // Randevu ve muayene kaydı ilişkisi
+
         modelBuilder.Entity<MuayeneKaydi>()
             .HasOne(m => m.Randevu)
             .WithOne()
             .HasForeignKey<MuayeneKaydi>(m => m.RandevuId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Aynı klinik için aynı gün tekrar eklenemez
+        modelBuilder.Entity<KlinikCalismaSaati>()
+            .HasIndex(kcs => new { kcs.KlinikId, kcs.Gun })
+            .IsUnique();
+
+        // Aynı çalışma saati tekrar eklenemez
+        modelBuilder.Entity<VeterinerCalismaSaati>()
+            .HasIndex(vcs => new
+            {
+                vcs.VeterinerId,
+                vcs.Gun,
+                vcs.BaslangicSaati,
+                vcs.BitisSaati
+            })
+            .IsUnique();
+
+        // Randevu sorgularını hızlandırmak için indeks
+        modelBuilder.Entity<Randevu>()
+            .HasIndex(r => new
+            {
+                r.VeterinerId,
+                r.BaslangicZamani
+            });
     }
 }

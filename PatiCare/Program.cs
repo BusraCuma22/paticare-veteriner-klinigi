@@ -61,6 +61,11 @@ app.MapControllerRoute(
 // Identity Razor sayfaları
 app.MapRazorPages()
     .WithStaticAssets();
-
+// Başlangıç rollerinin oluşturulması
+using (var scope = app.Services.CreateScope())
+{
+    await DbInitializer.InitializeAsync(
+        scope.ServiceProvider);
+}
 // Uygulamanın başlatılması
 app.Run();

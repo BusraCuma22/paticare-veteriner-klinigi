@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PatiCare.Data;
 using PatiCare.Models;
+using PatiCare.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,7 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 
 // MVC servislerinin eklenmesi
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IHizmetService, HizmetService>();
 
 var app = builder.Build();
 

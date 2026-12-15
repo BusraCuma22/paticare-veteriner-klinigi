@@ -34,6 +34,7 @@ public static class DbInitializer
         // Admin ayarlarının okunması
         var configuration = serviceProvider
             .GetRequiredService<IConfiguration>();
+       
 
         var adminEmail = configuration["AdminSettings:Email"];
         var adminPassword = configuration["AdminSettings:Password"];

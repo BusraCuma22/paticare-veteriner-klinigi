@@ -28,6 +28,7 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 // MVC servislerinin eklenmesi
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IHizmetService, HizmetService>();
+builder.Services.AddScoped<IVeterinerService, VeterinerService>();
 
 var app = builder.Build();
 

@@ -1,0 +1,95 @@
+﻿@model PatiCare.Models.Veteriner
+
+@{
+    ViewData["Title"] = "Veteriner Detayları";
+}
+
+<div class="container mt-4">
+
+    <h1 class="text-success">Veteriner Detayları</h1>
+
+    <hr />
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-success text-white">
+            <h4>
+                @Model.ApplicationUser.Ad
+                @Model.ApplicationUser.Soyad
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <h5>Hesap Bilgileri</h5>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Ad</dt>
+                <dd class="col-sm-8">
+                    @Model.ApplicationUser.Ad
+                </dd>
+
+                <dt class="col-sm-4">Soyad</dt>
+                <dd class="col-sm-8">
+                    @Model.ApplicationUser.Soyad
+                </dd>
+
+                <dt class="col-sm-4">E-posta</dt>
+                <dd class="col-sm-8">
+                    @Model.ApplicationUser.Email
+                </dd>
+
+            </dl>
+
+            <hr />
+
+            <h5>Mesleki Bilgiler</h5>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Uzmanlık Alanı</dt>
+                <dd class="col-sm-8">
+                    @Model.UzmanlikAlani
+                </dd>
+
+                <dt class="col-sm-4">Deneyim Yılı</dt>
+                <dd class="col-sm-8">
+                    @Model.DeneyimYili
+                </dd>
+
+                <dt class="col-sm-4">Açıklama</dt>
+                <dd class="col-sm-8">
+                    @(Model.Aciklama ?? "Açıklama bulunmamaktadır.")
+                </dd>
+
+                <dt class="col-sm-4">Durum</dt>
+                <dd class="col-sm-8">
+
+                    @if (Model.AktifMi)
+                    {
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Pasif
+                        </span>
+                    }
+
+                </dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Listeye Dön
+    </a>
+
+</div>

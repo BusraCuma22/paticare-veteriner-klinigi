@@ -1,0 +1,179 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+using PatiCare.Services;
+using PatiCare.ViewModels;
+
+namespace PatiCare.Controllers;
+
+[Authorize(Roles = "Admin")]
+public class VeterinerlerController : Controller
+{
+    private readonly IVeterinerService _veterinerService;
+
+    public VeterinerlerController(
+        IVeterinerService veterinerService)
+    {
+        _veterinerService = veterinerService;
+    }
+
+    // Veterinerleri listeleme
+    public async Task<IActionResult> Index()
+    {
+        var veterinerler =
+            await _veterinerService.GetAllAsync();
+
+        return View(veterinerler);
+    }
+
+    // Veteriner detaylarını gösterme
+    public async Task<IActionResult> Details(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var veteriner =
+            await _veterinerService.GetByIdAsync(id.Value);
+
+        if (veteriner == null)
+        {
+            return NotFound();
+        }
+
+        return View(veteriner);
+    }
+
+    // Veteriner ekleme formu
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    // Yeni veteriner kaydetme
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(
+        VeterinerCreateViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            var sonuc =
+                await _veterinerService.CreateAsync(model);
+
+            if (sonuc.Succeeded)
+            {
+                TempData["SuccessMessage"] =
+                    "Veteriner başarıyla oluşturuldu.";
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            foreach (var hata in sonuc.Errors)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    hata.Description);
+            }
+        }
+        catch (ValidationException ex)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                ex.Message);
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Veteriner kaydedilemedi.");
+        }
+
+        return View(model);
+    }
+    // Veteriner düzenleme formu
+    [HttpGet]
+    public async Task<IActionResult> Edit(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var veteriner =
+            await _veterinerService.GetByIdAsync(id.Value);
+
+        if (veteriner == null)
+        {
+            return NotFound();
+        }
+
+        var model = new VeterinerEditViewModel
+        {
+            Id = veteriner.Id,
+            Ad = veteriner.ApplicationUser.Ad,
+            Soyad = veteriner.ApplicationUser.Soyad,
+            UzmanlikAlani = veteriner.UzmanlikAlani,
+            DeneyimYili = veteriner.DeneyimYili,
+            Aciklama = veteriner.Aciklama,
+            AktifMi = veteriner.AktifMi
+        };
+
+        return View(model);
+    }
+
+    // Veteriner bilgilerini güncelleme
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(
+        int id, VeterinerEditViewModel model)
+    {
+        if (id != model.Id)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            var sonuc =
+                await _veterinerService.UpdateAsync(model);
+
+            if (!sonuc)
+            {
+                return NotFound();
+            }
+
+            TempData["SuccessMessage"] =
+                "Veteriner bilgileri başarıyla güncellendi.";
+
+            return RedirectToAction(nameof(Index));
+        }
+        catch (ValidationException ex)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                ex.Message);
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Veteriner bilgileri güncellenemedi.");
+        }
+
+        return View(model);
+    }
+}

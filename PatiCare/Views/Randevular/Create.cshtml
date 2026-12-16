@@ -1,0 +1,401 @@
+@model PatiCare.ViewModels.RandevuCreateViewModel
+
+@{
+    ViewData["Title"] = "Yeni Randevu";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Yeni Randevu Oluştur</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Create" method="post">
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="EvcilHayvanId"
+                                   class="form-label"></label>
+
+                            <select asp-for="EvcilHayvanId"
+                                    asp-items="Model.EvcilHayvanlar"
+                                    class="form-select">
+
+                                <option value="">
+                                    Evcil hayvan seçiniz
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="EvcilHayvanId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="HizmetId"
+                                   class="form-label"></label>
+
+                            <select asp-for="HizmetId"
+                                    asp-items="Model.Hizmetler"
+                                    class="form-select">
+
+                                <option value="">
+                                    Hizmet seçiniz
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="HizmetId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="VeterinerId"
+                                   class="form-label"></label>
+
+                            <select asp-for="VeterinerId"
+                                    asp-items="Model.Veterinerler"
+                                    class="form-select">
+
+                                <option value="">
+                                    Veteriner seçiniz
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="VeterinerId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Tarih"
+                                   class="form-label"></label>
+
+                            <input asp-for="Tarih"
+                                   type="date"
+                                   asp-format="{0:yyyy-MM-dd}"
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Tarih"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Saat"
+                                   class="form-label"></label>
+
+                            <select asp-for="Saat"
+                                    class="form-select">
+
+                                <option value="">
+                                    Randevu saati seçiniz
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="Saat"
+                                  class="text-danger"></span>
+
+                            <small id="saatMesaji"
+                                   class="text-muted">
+                                Hizmet, veteriner ve tarih seçiniz.
+                            </small>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Notlar"
+                                   class="form-label"></label>
+
+                            <textarea asp-for="Notlar"
+                                      class="form-control"
+                                      rows="4"
+                                      maxlength="500"
+                                      placeholder="Eklemek istediğiniz notlar">
+                            </textarea>
+
+                            <span asp-validation-for="Notlar"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="alert alert-info">
+                            Randevunuz oluşturulduktan sonra
+                            veteriner veya yönetici onayı
+                            beklenecektir.
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    id="kaydetBtn"
+                                    class="btn btn-success"
+                                    disabled>
+                                Randevu Oluştur
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-secondary">
+                                Geri Dön
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        $(document).ready(function () {
+
+            const hizmet = $("#HizmetId");
+            const veteriner = $("#VeterinerId");
+            const tarih = $("#Tarih");
+            const saat = $("#Saat");
+            const mesaj = $("#saatMesaji");
+            const kaydetBtn = $("#kaydetBtn");
+
+            const veterinerUrl =
+                '@Url.Action("UygunVeterinerler", "Randevular")';
+
+            const saatUrl =
+                '@Url.Action("UygunSaatler", "Randevular")';
+
+            let veterinerRequest = null;
+            let saatRequest = null;
+
+            function saatleriTemizle() {
+
+                if (saatRequest) {
+                    saatRequest.abort();
+                    saatRequest = null;
+                }
+
+                saat.empty();
+
+                saat.append(
+                    new Option("Randevu saati seçiniz", "")
+                );
+
+                kaydetBtn.prop("disabled", true);
+
+                mesaj.text(
+                    "Hizmet, veteriner ve tarih seçiniz."
+                );
+            }
+
+            // Hizmete uygun veterinerleri getir
+            function veterinerleriGetir() {
+
+                if (veterinerRequest) {
+                    veterinerRequest.abort();
+                    veterinerRequest = null;
+                }
+
+                veteriner.empty();
+
+                veteriner.append(
+                    new Option("Veteriner seçiniz", "")
+                );
+
+                saatleriTemizle();
+
+                const hizmetId = hizmet.val();
+
+                if (!hizmetId || hizmetId === "0") {
+                    return;
+                }
+
+                veterinerRequest = $.ajax({
+
+                    url: veterinerUrl,
+
+                    type: "GET",
+
+                    data: {
+                        hizmetId: hizmetId
+                    },
+
+                    success: function (data) {
+
+                        if (data.length === 0) {
+
+                            mesaj.text(
+                                "Bu hizmet için uygun veteriner bulunamadı."
+                            );
+
+                            return;
+                        }
+
+                        $.each(data, function (i, item) {
+
+                            veteriner.append(
+                                new Option(item.ad, item.id)
+                            );
+
+                        });
+                    },
+
+                    error: function (xhr, status) {
+
+                        if (status !== "abort") {
+
+                            mesaj.text(
+                                "Veterinerler yüklenemedi."
+                            );
+                        }
+                    }
+                });
+            }
+
+            // Uygun randevu saatlerini getir
+            function saatleriGetir(secilenSaat = "") {
+
+                saatleriTemizle();
+
+                const hizmetId = hizmet.val();
+                const veterinerId = veteriner.val();
+                const secilenTarih = tarih.val();
+
+                if (!hizmetId ||
+                    !veterinerId ||
+                    !secilenTarih ||
+                    hizmetId === "0" ||
+                    veterinerId === "0") {
+
+                    return;
+                }
+
+                mesaj.text("Uygun saatler yükleniyor...");
+
+                saatRequest = $.ajax({
+
+                    url: saatUrl,
+
+                    type: "GET",
+
+                    data: {
+                        hizmetId: hizmetId,
+                        veterinerId: veterinerId,
+                        tarih: secilenTarih
+                    },
+
+                    success: function (data) {
+
+                        if (data.length === 0) {
+
+                            mesaj.text(
+                                "Seçilen tarihte uygun saat bulunamadı."
+                            );
+
+                            return;
+                        }
+
+                        $.each(data, function (i, item) {
+
+                            saat.append(
+                                new Option(item, item)
+                            );
+
+                        });
+
+                        if (secilenSaat) {
+                            saat.val(secilenSaat);
+                        }
+
+                        kaydetBtn.prop(
+                            "disabled", !saat.val()
+                        );
+
+                        mesaj.text(
+                            data.length + " uygun saat bulundu."
+                        );
+                    },
+
+                    error: function (xhr, status) {
+
+                        if (status !== "abort") {
+
+                            mesaj.text(
+                                "Uygun saatler yüklenemedi."
+                            );
+                        }
+                    }
+                });
+            }
+
+            hizmet.change(function () {
+
+                veterinerleriGetir();
+
+            });
+
+            veteriner.change(function () {
+
+                saatleriGetir();
+
+            });
+
+            tarih.change(function () {
+
+                saatleriGetir();
+
+            });
+
+            saat.change(function () {
+
+                kaydetBtn.prop(
+                    "disabled", !saat.val()
+                );
+
+            });
+
+            // Doğrulama hatasından sonra saatleri tekrar yükle
+            if (hizmet.val() && veteriner.val() && tarih.val()) {
+
+                saatleriGetir(
+                    '@(Model.Saat?.ToString("HH:mm") ?? "")'
+                );
+            }
+
+        });
+
+    </script>
+}

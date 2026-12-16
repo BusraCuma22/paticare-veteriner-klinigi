@@ -32,6 +32,7 @@ builder.Services.AddScoped<IVeterinerService, VeterinerService>();
 builder.Services.AddScoped<IKlinikService, KlinikService>();
 builder.Services.AddScoped<IEvcilHayvanService, EvcilHayvanService>();
 builder.Services.AddScoped<IFotografService, FotografService>();
+builder.Services.AddScoped<IRandevuService, RandevuService>();
 var app = builder.Build();
 
 // HTTP istek işlem hattının yapılandırılması

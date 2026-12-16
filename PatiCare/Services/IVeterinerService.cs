@@ -27,4 +27,6 @@ public interface IVeterinerService
     Task<VeterinerCalismaSaatiViewModel?> GetCalismaSaatleriAsync(int id);
 
     Task<bool> UpdateCalismaSaatleriAsync(VeterinerCalismaSaatiViewModel model);
+    Task<IdentityResult> ResetPasswordAsync(
+    VeterinerSifreViewModel model);
 }

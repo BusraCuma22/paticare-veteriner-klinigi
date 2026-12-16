@@ -366,4 +366,65 @@ public class VeterinerlerController : Controller
 
         return View(guncelModel);
     }
+    // Şifre sıfırlama sayfasını açma
+    [HttpGet]
+    public async Task<IActionResult> SifreSifirla(int id)
+    {
+        var veteriner = await _veterinerService.GetByIdAsync(id);
+
+        if (veteriner == null)
+        {
+            return NotFound();
+        }
+
+        var model = new VeterinerSifreViewModel
+        {
+            Id = id
+        };
+
+        return View(model);
+    }
+
+    // Yeni şifreyi kaydetme
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SifreSifirla(
+        int id, VeterinerSifreViewModel model)
+    {
+        if (id != model.Id)
+        {
+            return BadRequest();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            var result = await _veterinerService
+                .ResetPasswordAsync(model);
+
+            if (result.Succeeded)
+            {
+                TempData["SuccessMessage"] =
+                    "Veteriner şifresi başarıyla güncellendi.";
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(
+                    string.Empty, error.Description);
+            }
+        }
+        catch (ValidationException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+        }
+
+        return View(model);
+    }
 }

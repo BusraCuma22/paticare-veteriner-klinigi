@@ -474,4 +474,45 @@ public class VeterinerService : IVeterinerService
 
         return true;
     }
+    // Veteriner şifresini güvenli şekilde sıfırlama
+    public async Task<IdentityResult> ResetPasswordAsync(
+        VeterinerSifreViewModel model)
+    {
+        Validator.ValidateObject(
+            model,
+            new ValidationContext(model),
+            true);
+
+        var veteriner = await _context.Veterinerler
+            .Include(v => v.ApplicationUser)
+            .FirstOrDefaultAsync(v => v.Id == model.Id);
+
+        if (veteriner == null)
+        {
+            return IdentityResult.Failed(
+                new IdentityError
+                {
+                    Description = "Veteriner bulunamadı."
+                });
+        }
+
+        var user = veteriner.ApplicationUser;
+
+        if (!await _userManager.IsInRoleAsync(user, "Veteriner"))
+        {
+            return IdentityResult.Failed(
+                new IdentityError
+                {
+                    Description = "Geçersiz veteriner hesabı."
+                });
+        }
+
+        var token = await _userManager
+            .GeneratePasswordResetTokenAsync(user);
+
+        return await _userManager.ResetPasswordAsync(
+            user,
+            token,
+            model.YeniSifre);
+    }
 }

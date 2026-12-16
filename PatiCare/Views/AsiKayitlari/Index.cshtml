@@ -1,0 +1,149 @@
+@model IEnumerable<PatiCare.Models.AsiKaydi>
+
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+
+    bool yetkili = User.IsInRole("Admin") ||
+                   User.IsInRole("Veteriner");
+
+    var bugun = DateOnly.FromDateTime(DateTime.Today);
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <h2>Aşı Kayıtları</h2>
+
+        @if (yetkili)
+        {
+            <a asp-action="Create"
+               class="btn btn-success">
+                + Yeni Aşı Kaydı
+            </a>
+        }
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz aşı kaydı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead class="table-success">
+                    <tr>
+                        <th>Hayvan</th>
+                        <th>Aşı Adı</th>
+                        <th>Veteriner</th>
+                        <th>Aşı Tarihi</th>
+                        <th>Sonraki Doz</th>
+                        <th>Doz Durumu</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.EvcilHayvan.Ad</td>
+                            <td>@item.AsiAdi</td>
+
+                            <td>
+                                @item.Veteriner.ApplicationUser.Ad
+                                @item.Veteriner.ApplicationUser.Soyad
+                            </td>
+
+                            <td>
+                                @item.AsiTarihi.ToString("dd.MM.yyyy")
+                            </td>
+
+                            <td>
+                                @(item.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")
+                            </td>
+
+                            <td>
+                                @if (!item.SonrakiDozTarihi.HasValue)
+                                {
+                                    <span class="badge bg-secondary">
+                                        Belirtilmedi
+                                    </span>
+                                }
+                                else if (item.SonrakiDozTarihi.Value < bugun)
+                                {
+                                    <span class="badge bg-danger">
+                                        Gecikmiş
+                                    </span>
+                                }
+                                else if (item.SonrakiDozTarihi.Value <= bugun.AddDays(7))
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Yaklaşıyor
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Planlandı
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-outline-info">
+                                        Detay
+                                    </a>
+
+                                    @if (yetkili)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-warning">
+                                            Düzenle
+                                        </a>
+
+                                        <form asp-action="Delete"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              onsubmit="return confirm('Aşı kaydı silinsin mi?');">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger">
+                                                Sil
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+</div>

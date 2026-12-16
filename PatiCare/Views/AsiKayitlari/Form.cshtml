@@ -1,0 +1,135 @@
+@model PatiCare.ViewModels.AsiKaydiViewModel
+
+@{
+    bool duzenleme = Model.Id > 0;
+
+    string action = duzenleme ? "Edit" : "Create";
+
+    ViewData["Title"] = duzenleme
+        ? "Aşı Kaydı Düzenle"
+        : "Yeni Aşı Kaydı";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-success text-white">
+                    <h3>@ViewData["Title"]</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="@action"
+                          asp-route-id="@Model.Id"
+                          method="post">
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="All"
+                             class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="EvcilHayvanId"
+                                   class="form-label"></label>
+
+                            <select asp-for="EvcilHayvanId"
+                                    asp-items="Model.Hayvanlar"
+                                    class="form-select">
+
+                                <option value="">
+                                    Hayvan seçiniz
+                                </option>
+                            </select>
+
+                            <span asp-validation-for="EvcilHayvanId"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="VeterinerId"
+                                   class="form-label"></label>
+
+                            <select asp-for="VeterinerId"
+                                    asp-items="Model.Veterinerler"
+                                    class="form-select">
+
+                                <option value="">
+                                    Veteriner seçiniz
+                                </option>
+                            </select>
+
+                            <span asp-validation-for="VeterinerId"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AsiAdi"
+                                   class="form-label"></label>
+
+                            <input asp-for="AsiAdi"
+                                   class="form-control" />
+
+                            <span asp-validation-for="AsiAdi"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AsiTarihi"
+                                   class="form-label"></label>
+
+                            <input asp-for="AsiTarihi"
+                                   type="date"
+                                   max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                                   class="form-control" />
+
+                            <span asp-validation-for="AsiTarihi"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SonrakiDozTarihi"
+                                   class="form-label"></label>
+
+                            <input asp-for="SonrakiDozTarihi"
+                                   type="date"
+                                   class="form-control" />
+
+                            <span asp-validation-for="SonrakiDozTarihi"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Notlar"
+                                   class="form-label"></label>
+
+                            <textarea asp-for="Notlar"
+                                      rows="4"
+                                      class="form-control"></textarea>
+
+                            <span asp-validation-for="Notlar"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Kaydet
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+                            Vazgeç
+                        </a>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

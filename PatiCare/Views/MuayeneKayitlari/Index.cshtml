@@ -1,0 +1,121 @@
+@model IEnumerable<PatiCare.Models.MuayeneKaydi>
+
+@{
+    ViewData["Title"] = "Muayene Kayıtları";
+
+    bool yetkili = User.IsInRole("Admin") ||
+                   User.IsInRole("Veteriner");
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <h2>Muayene Kayıtları</h2>
+
+        @if (yetkili)
+        {
+            <a asp-action="Create"
+               class="btn btn-success">
+                + Yeni Muayene Kaydı
+            </a>
+        }
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz muayene kaydı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-success">
+                    <tr>
+                        <th>Randevu</th>
+                        <th>Hayvan</th>
+                        <th>Veteriner</th>
+                        <th>Teşhis</th>
+                        <th>Muayene Tarihi</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.RandevuId</td>
+
+                            <td>
+                                @item.Randevu.EvcilHayvan.Ad
+                            </td>
+
+                            <td>
+                                @item.Randevu.Veteriner.ApplicationUser.Ad
+                                @item.Randevu.Veteriner.ApplicationUser.Soyad
+                            </td>
+
+                            <td>@item.Teshis</td>
+
+                            <td>
+                                @item.Randevu.BaslangicZamani.ToString("dd.MM.yyyy")
+                            </td>
+
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-outline-info">
+                                        Detay
+                                    </a>
+
+                                    @if (yetkili)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-warning">
+                                            Düzenle
+                                        </a>
+
+                                        <form asp-action="Delete"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              onsubmit="return confirm('Muayene kaydı silinsin mi?');">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger">
+                                                Sil
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+</div>

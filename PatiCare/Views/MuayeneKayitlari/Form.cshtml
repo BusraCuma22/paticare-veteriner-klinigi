@@ -1,0 +1,144 @@
+@model PatiCare.ViewModels.MuayeneKaydiViewModel
+
+@{
+    bool duzenleme = Model.Id > 0;
+
+    string action = duzenleme ? "Edit" : "Create";
+
+    ViewData["Title"] = duzenleme
+        ? "Muayene Kaydı Düzenle"
+        : "Yeni Muayene Kaydı";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-success text-white">
+                    <h3>@ViewData["Title"]</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @if (!Model.Randevular.Any())
+                    {
+                        <div class="alert alert-warning">
+                            Muayene kaydı oluşturulabilecek
+                            tamamlanmış randevu bulunamadı.
+                        </div>
+                    }
+
+                    <form asp-action="@action"
+                          asp-route-id="@Model.Id"
+                          method="post">
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="All"
+                             class="text-danger"></div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="RandevuId"
+                                   class="form-label"></label>
+
+                            @if (duzenleme)
+                            {
+                                <input type="hidden"
+                                       asp-for="RandevuId" />
+
+                                <input type="text"
+                                       class="form-control"
+                                       value="@(Model.Randevular.FirstOrDefault(r => r.Value == Model.RandevuId.ToString())?.Text ?? Model.RandevuId.ToString())"
+                                       readonly />
+                            }
+                            else
+                            {
+                                <select asp-for="RandevuId"
+                                        asp-items="Model.Randevular"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Randevu seçiniz
+                                    </option>
+                                </select>
+                            }
+
+                            <span asp-validation-for="RandevuId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Teshis"
+                                   class="form-label"></label>
+
+                            <textarea asp-for="Teshis"
+                                      class="form-control"
+                                      rows="3"></textarea>
+
+                            <span asp-validation-for="Teshis"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Tedavi"
+                                   class="form-label"></label>
+
+                            <textarea asp-for="Tedavi"
+                                      class="form-control"
+                                      rows="3"></textarea>
+
+                            <span asp-validation-for="Tedavi"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="MuayeneNotlari"
+                                   class="form-label"></label>
+
+                            <textarea asp-for="MuayeneNotlari"
+                                      class="form-control"
+                                      rows="4"></textarea>
+
+                            <span asp-validation-for="MuayeneNotlari"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Oneriler"
+                                   class="form-label"></label>
+
+                            <textarea asp-for="Oneriler"
+                                      class="form-control"
+                                      rows="3"></textarea>
+
+                            <span asp-validation-for="Oneriler"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success"
+                                disabled="@(!Model.Randevular.Any())">
+                            Kaydet
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+                            Vazgeç
+                        </a>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

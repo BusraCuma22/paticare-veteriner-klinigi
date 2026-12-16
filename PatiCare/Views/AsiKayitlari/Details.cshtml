@@ -1,0 +1,61 @@
+@model PatiCare.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Aşı Detayları";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-success text-white">
+            <h3>Aşı Detayları</h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Kayıt No</dt>
+                <dd class="col-sm-8">#@Model.Id</dd>
+
+                <dt class="col-sm-4">Hayvan Adı</dt>
+                <dd class="col-sm-8">@Model.EvcilHayvan.Ad</dd>
+
+                <dt class="col-sm-4">Tür</dt>
+                <dd class="col-sm-8">@Model.EvcilHayvan.Tur</dd>
+
+                <dt class="col-sm-4">Aşı Adı</dt>
+                <dd class="col-sm-8">@Model.AsiAdi</dd>
+
+                <dt class="col-sm-4">Veteriner</dt>
+                <dd class="col-sm-8">
+                    @Model.Veteriner.ApplicationUser.Ad
+                    @Model.Veteriner.ApplicationUser.Soyad
+                </dd>
+
+                <dt class="col-sm-4">Aşı Tarihi</dt>
+                <dd class="col-sm-8">
+                    @Model.AsiTarihi.ToString("dd.MM.yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Sonraki Doz</dt>
+                <dd class="col-sm-8">
+                    @(Model.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")
+                </dd>
+
+                <dt class="col-sm-4">Notlar</dt>
+                <dd class="col-sm-8">
+                    @(Model.Notlar ?? "-")
+                </dd>
+
+            </dl>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Listeye Dön
+            </a>
+
+        </div>
+    </div>
+</div>

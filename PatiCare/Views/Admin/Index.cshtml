@@ -15,7 +15,46 @@
     <hr />
 
     <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
 
+                    <h5>Aşı Yönetimi</h5>
+
+                    <p>
+                        Aşı kayıtlarını ve sonraki doz
+                        tarihlerini yönetin.
+                    </p>
+
+                    <a asp-controller="AsiKayitlari"
+                       asp-action="Index"
+                       class="btn btn-success">
+                        Aşıları Yönet
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h5>Muayene Yönetimi</h5>
+
+                    <p>
+                        Muayene kayıtlarını, teşhisleri
+                        ve tedavileri yönetin.
+                    </p>
+
+                    <a asp-controller="MuayeneKayitlari"
+                       asp-action="Index"
+                       class="btn btn-success">
+                        Muayeneleri Yönet
+                    </a>
+
+                </div>
+            </div>
+        </div>
         <div class="col-md-4">
             <div class="card shadow-sm h-100">
                 <div class="card-body">
@@ -64,10 +103,10 @@
                     <h5>Randevu Yönetimi</h5>
                     <p>Randevuları görüntüleyin ve yönetin.</p>
                     <a asp-controller="Randevular"
-                       asp-action="Index"
-                       class="btn btn-success">
-                        Randevuları Yönet
-                    </a>
+   asp-action="Index"
+   class="btn btn-success">
+    Randevuları Yönet
+</a>
                 </div>
             </div>
         </div>

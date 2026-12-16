@@ -1,0 +1,55 @@
+@model PatiCare.Models.EvcilHayvan
+
+@{
+    ViewData["Title"] = "Evcil Hayvan Sil";
+}
+
+<div class="container mt-4">
+
+    <h1>Evcil Hayvan Sil</h1>
+
+    <hr />
+
+    <div class="alert alert-warning">
+        Bu evcil hayvanı silmek istediğinizden emin misiniz?
+    </div>
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="card mb-3">
+
+        <div class="card-body">
+
+            <h4>@Model.Ad</h4>
+
+            <p><strong>Tür:</strong> @Model.Tur</p>
+
+            <p>
+                <strong>Irk:</strong>
+                @(Model.Irk ?? "Belirtilmedi")
+            </p>
+
+            <p><strong>Kilo:</strong> @Model.Kilo kg</p>
+
+        </div>
+
+    </div>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Sil
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            İptal
+        </a>
+
+    </form>
+
+</div>

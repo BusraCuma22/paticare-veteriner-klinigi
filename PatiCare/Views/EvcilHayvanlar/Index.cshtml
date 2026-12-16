@@ -1,0 +1,95 @@
+@model IEnumerable<PatiCare.Models.EvcilHayvan>
+
+@{
+    ViewData["Title"] = "Evcil Hayvanlarım";
+}
+
+<div class="container mt-4">
+
+    <h1>Evcil Hayvanlarım</h1>
+
+    <p>Evcil hayvanlarınızın bilgilerini yönetebilirsiniz.</p>
+
+    <hr />
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <a asp-action="Create"
+       class="btn btn-success mb-3">
+        Yeni Evcil Hayvan Ekle
+    </a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz evcil hayvan kaydınız bulunmamaktadır.
+        </div>
+    }
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-3">
+
+                <div class="card h-100 shadow-sm">
+
+                    @if (!string.IsNullOrEmpty(item.FotografYolu))
+                    {
+                        <img src="@Url.Action("Fotograf", "EvcilHayvanlar", new { id = item.Id })"
+                             class="card-img-top"
+                             alt="@item.Ad"
+                             style="height:200px; object-fit:cover;" />
+                    }
+
+                    <div class="card-body">
+
+                        <h4 class="card-title text-success">
+                            @item.Ad
+                        </h4>
+
+                        <p><strong>Tür:</strong> @item.Tur</p>
+
+                        <p>
+                            <strong>Irk:</strong>
+                            @(item.Irk ?? "Belirtilmedi")
+                        </p>
+
+                        <p>
+                            <strong>Kilo:</strong>
+                            @item.Kilo kg
+                        </p>
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-secondary btn-sm">
+                            Detaylar
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-primary btn-sm">
+                            Düzenle
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-danger btn-sm">
+                            Sil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

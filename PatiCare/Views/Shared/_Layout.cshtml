@@ -37,6 +37,17 @@
                                 </a>
                             </li>
                         }
+                        @if (User.IsInRole("Üye"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-success fw-bold"
+                                   asp-area=""
+                                   asp-controller="EvcilHayvanlar"
+                                   asp-action="Index">
+                                    Evcil Hayvanlarım
+                                </a>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

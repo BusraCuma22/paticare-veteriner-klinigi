@@ -1,0 +1,87 @@
+@model PatiCare.ViewModels.EvcilHayvanViewModel
+
+@{
+    ViewData["Title"] = "Yeni Evcil Hayvan Ekle";
+}
+
+<div class="container mt-4">
+
+    <h1>Yeni Evcil Hayvan Ekle</h1>
+
+    <hr />
+
+    <form asp-action="Create"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Ad" class="form-label"></label>
+            <input asp-for="Ad" class="form-control" />
+            <span asp-validation-for="Ad"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Tur" class="form-label"></label>
+            <input asp-for="Tur"
+                   class="form-control"
+                   placeholder="Kedi, Köpek, Kuş..." />
+            <span asp-validation-for="Tur"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Irk" class="form-label"></label>
+            <input asp-for="Irk" class="form-control" />
+            <span asp-validation-for="Irk"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DogumTarihi"
+                   class="form-label"></label>
+            <input asp-for="DogumTarihi"
+                   type="date"
+                   class="form-control" />
+            <span asp-validation-for="DogumTarihi"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Kilo" class="form-label"></label>
+            <input asp-for="Kilo" class="form-control" />
+            <span asp-validation-for="Kilo"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Fotograf"
+                   class="form-label"></label>
+            <input asp-for="Fotograf"
+                   type="file"
+                   accept=".jpg,.jpeg,.png"
+                   class="form-control" />
+            <span asp-validation-for="Fotograf"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Kaydet
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Geri Dön
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

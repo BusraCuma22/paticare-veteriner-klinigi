@@ -1,0 +1,65 @@
+@model PatiCare.Models.EvcilHayvan
+
+@{
+    ViewData["Title"] = "Evcil Hayvan Detayları";
+}
+
+<div class="container mt-4">
+
+    <h1>Evcil Hayvan Detayları</h1>
+
+    <hr />
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            @if (!string.IsNullOrEmpty(Model.FotografYolu))
+            {
+                <img src="@Url.Action("Fotograf", "EvcilHayvanlar", new { id = Model.Id })"
+                     alt="@Model.Ad"
+                     class="img-thumbnail mb-3"
+                     style="max-width:250px;" />
+            }
+
+            <h3 class="text-success">@Model.Ad</h3>
+
+            <dl class="row mt-3">
+
+                <dt class="col-sm-3">Hayvan Adı</dt>
+                <dd class="col-sm-9">@Model.Ad</dd>
+
+                <dt class="col-sm-3">Tür</dt>
+                <dd class="col-sm-9">@Model.Tur</dd>
+
+                <dt class="col-sm-3">Irk</dt>
+                <dd class="col-sm-9">
+                    @(Model.Irk ?? "Belirtilmedi")
+                </dd>
+
+                <dt class="col-sm-3">Doğum Tarihi</dt>
+                <dd class="col-sm-9">
+                    @Model.DogumTarihi.ToString("dd.MM.yyyy")
+                </dd>
+
+                <dt class="col-sm-3">Kilo</dt>
+                <dd class="col-sm-9">@Model.Kilo kg</dd>
+
+            </dl>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+                Düzenle
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Listeye Dön
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

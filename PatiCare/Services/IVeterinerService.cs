@@ -19,4 +19,12 @@ public interface IVeterinerService
     // Veteriner bilgilerini güncelleme
     Task<bool> UpdateAsync(
         VeterinerEditViewModel model);
+    // Veteriner silme
+    Task<IdentityResult> DeleteAsync(int id);
+    Task<VeterinerHizmetViewModel?> GetHizmetlerAsync(int id);
+
+    Task<bool> UpdateHizmetlerAsync(VeterinerHizmetViewModel model);
+    Task<VeterinerCalismaSaatiViewModel?> GetCalismaSaatleriAsync(int id);
+
+    Task<bool> UpdateCalismaSaatleriAsync(VeterinerCalismaSaatiViewModel model);
 }

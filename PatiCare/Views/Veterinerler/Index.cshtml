@@ -83,6 +83,21 @@
                            class="btn btn-outline-primary btn-sm">
                             Düzenle
                         </a>
+                        <a asp-action="Hizmetler"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-success btn-sm">
+                            Hizmetler
+                        </a>
+                        <a asp-action="CalismaSaatleri"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-warning btn-sm">
+                            Çalışma Saatleri
+                        </a>
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-danger btn-sm">
+                            Sil
+                        </a>
                     </td>
                 </tr>
             }

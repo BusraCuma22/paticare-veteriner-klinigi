@@ -1,0 +1,100 @@
+@model PatiCare.ViewModels.VeterinerCalismaSaatiViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Çalışma Saatleri";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Çalışma Saatleri</h1>
+
+    <hr />
+
+    <h4 class="text-success">
+        @Model.VeterinerAdi
+    </h4>
+
+    <p>
+        Veterinerin haftalık çalışma günlerini
+        ve saatlerini belirleyiniz.
+    </p>
+
+    <form asp-action="CalismaSaatleri"
+          asp-route-id="@Model.VeterinerId"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <input type="hidden"
+               asp-for="VeterinerId" />
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Gün</th>
+                        <th>Çalışıyor</th>
+                        <th>Başlangıç Saati</th>
+                        <th>Bitiş Saati</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @for (int i = 0; i < Model.Gunler.Count; i++)
+                    {
+                        <tr>
+
+                            <td>
+                                @Model.Gunler[i].GunAdi
+
+                                <input type="hidden"
+                                       asp-for="Gunler[i].Gun" />
+                            </td>
+
+                            <td>
+                                <input class="form-check-input"
+                                       asp-for="Gunler[i].AktifMi" />
+                            </td>
+
+                            <td>
+                                <input type="time"
+                                       asp-for="Gunler[i].BaslangicSaati"
+                                       asp-format="{0:HH:mm}"
+                                       class="form-control" />
+                            </td>
+
+                            <td>
+                                <input type="time"
+                                       asp-for="Gunler[i].BitisSaati"
+                                       asp-format="{0:HH:mm}"
+                                       class="form-control" />
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-success">
+            Kaydet
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Geri Dön
+        </a>
+
+    </form>
+
+</div>

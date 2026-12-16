@@ -1,0 +1,121 @@
+@model PatiCare.ViewModels.KlinikViewModel
+
+@{
+    ViewData["Title"] = "Klinik Yönetimi";
+}
+
+<div class="container mt-4">
+
+    <h1>Klinik Yönetimi</h1>
+
+    <p>Kliniğin genel bilgilerini düzenleyiniz.</p>
+
+    <hr />
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <form asp-action="Index" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="KlinikAdi"
+                   class="form-label"></label>
+
+            <input asp-for="KlinikAdi"
+                   class="form-control" />
+
+            <span asp-validation-for="KlinikAdi"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Adres"
+                   class="form-label"></label>
+
+            <textarea asp-for="Adres"
+                      class="form-control"
+                      rows="3"></textarea>
+
+            <span asp-validation-for="Adres"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Telefon"
+                   class="form-label"></label>
+
+            <input asp-for="Telefon"
+                   class="form-control" />
+
+            <span asp-validation-for="Telefon"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email"
+                   class="form-label"></label>
+
+            <input asp-for="Email"
+                   class="form-control" />
+
+            <span asp-validation-for="Email"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Aciklama"
+                   class="form-label"></label>
+
+            <textarea asp-for="Aciklama"
+                      class="form-control"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="Aciklama"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-success">
+            Kaydet
+        </button>
+
+        @if (Model.Id > 0)
+        {
+            <a asp-action="CalismaSaatleri"
+               class="btn btn-outline-primary">
+                Çalışma Saatleri
+            </a>
+        }
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Yönetim Paneline Dön
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

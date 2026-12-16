@@ -176,4 +176,194 @@ public class VeterinerlerController : Controller
 
         return View(model);
     }
+    // Veteriner silme onay sayfası
+    [HttpGet]
+    public async Task<IActionResult> Delete(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var veteriner =
+            await _veterinerService.GetByIdAsync(id.Value);
+
+        if (veteriner == null)
+        {
+            return NotFound();
+        }
+
+        return View(veteriner);
+    }
+
+    // Veteriner silme işlemi
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var veteriner =
+            await _veterinerService.GetByIdAsync(id);
+
+        if (veteriner == null)
+        {
+            return NotFound();
+        }
+
+        try
+        {
+            var sonuc =
+                await _veterinerService.DeleteAsync(id);
+
+            if (sonuc.Succeeded)
+            {
+                TempData["SuccessMessage"] =
+                    "Veteriner başarıyla silindi.";
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            foreach (var hata in sonuc.Errors)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    hata.Description);
+            }
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Veteriner silinemedi.");
+        }
+
+        return View("Delete", veteriner);
+    }
+    // Veterinerin hizmetlerini görüntüleme
+    [HttpGet]
+    public async Task<IActionResult> Hizmetler(int id)
+    {
+        var model = await _veterinerService
+            .GetHizmetlerAsync(id);
+
+        if (model == null)
+        {
+            return NotFound();
+        }
+
+        return View(model);
+    }
+
+    // Veterinerin hizmetlerini güncelleme
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Hizmetler(
+        int id,
+        VeterinerHizmetViewModel model)
+    {
+        if (id != model.VeterinerId)
+        {
+            return BadRequest();
+        }
+
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                var sonuc = await _veterinerService
+                    .UpdateHizmetlerAsync(model);
+
+                if (sonuc)
+                {
+                    TempData["SuccessMessage"] =
+                        "Veteriner hizmetleri başarıyla güncellendi.";
+
+                    return RedirectToAction(nameof(Index));
+                }
+
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Geçersiz veteriner veya hizmet seçimi.");
+            }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Hizmetler güncellenemedi.");
+            }
+        }
+
+        var guncelModel = await _veterinerService
+            .GetHizmetlerAsync(id);
+
+        if (guncelModel == null)
+        {
+            return NotFound();
+        }
+
+        return View(guncelModel);
+    }
+    // Veterinerin çalışma saatlerini görüntüleme
+    [HttpGet]
+    public async Task<IActionResult> CalismaSaatleri(int id)
+    {
+        var model = await _veterinerService
+            .GetCalismaSaatleriAsync(id);
+
+        if (model == null)
+        {
+            return NotFound();
+        }
+
+        return View(model);
+    }
+
+    // Veterinerin çalışma saatlerini güncelleme
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CalismaSaatleri(
+        int id,
+        VeterinerCalismaSaatiViewModel model)
+    {
+        if (id != model.VeterinerId)
+        {
+            return BadRequest();
+        }
+
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                var sonuc = await _veterinerService
+                    .UpdateCalismaSaatleriAsync(model);
+
+                if (sonuc)
+                {
+                    TempData["SuccessMessage"] =
+                        "Çalışma saatleri başarıyla güncellendi.";
+
+                    return RedirectToAction(nameof(Index));
+                }
+
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Çalışma günü veya saat bilgileri geçersiz.");
+            }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Çalışma saatleri güncellenemedi.");
+            }
+        }
+
+        var guncelModel = await _veterinerService
+            .GetCalismaSaatleriAsync(id);
+
+        if (guncelModel == null)
+        {
+            return NotFound();
+        }
+
+        return View(guncelModel);
+    }
 }

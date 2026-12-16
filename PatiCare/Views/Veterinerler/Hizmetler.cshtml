@@ -1,0 +1,80 @@
+@model PatiCare.ViewModels.VeterinerHizmetViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Hizmetleri";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Hizmetleri</h1>
+
+    <hr />
+
+    <h4 class="text-success">
+        @Model.VeterinerAdi
+    </h4>
+
+    <p>
+        Veterinerin sunabileceği hizmetleri seçiniz.
+    </p>
+
+    <form asp-action="Hizmetler"
+          asp-route-id="@Model.VeterinerId"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <input type="hidden" asp-for="VeterinerId" />
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                @if (Model.Hizmetler.Count == 0)
+                {
+                    <div class="alert alert-info">
+                        Kullanılabilir hizmet bulunmamaktadır.
+                    </div>
+                }
+
+                @for (int i = 0; i < Model.Hizmetler.Count; i++)
+                {
+                    <div class="form-check mb-3">
+
+                        <input type="hidden"
+                               asp-for="Hizmetler[i].HizmetId" />
+
+                        <input class="form-check-input"
+                               asp-for="Hizmetler[i].SeciliMi" />
+
+                        <label class="form-check-label"
+                               asp-for="Hizmetler[i].SeciliMi">
+
+                            @Model.Hizmetler[i].HizmetAdi
+
+                        </label>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="mt-3">
+
+            <button type="submit" class="btn btn-success">
+                Kaydet
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Geri Dön
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

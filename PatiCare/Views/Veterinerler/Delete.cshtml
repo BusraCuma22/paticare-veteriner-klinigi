@@ -1,0 +1,76 @@
+@model PatiCare.Models.Veteriner
+
+@{
+    ViewData["Title"] = "Veteriner Sil";
+}
+
+<div class="container mt-4">
+
+    <h1 class="text-danger">Veteriner Sil</h1>
+
+    <hr />
+
+    <div class="alert alert-warning">
+        Bu veterineri ve kullanıcı hesabını silmek
+        istediğinizden emin misiniz?
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Ad Soyad</dt>
+                <dd class="col-sm-8">
+                    @Model.ApplicationUser.Ad
+                    @Model.ApplicationUser.Soyad
+                </dd>
+
+                <dt class="col-sm-4">E-posta</dt>
+                <dd class="col-sm-8">
+                    @Model.ApplicationUser.Email
+                </dd>
+
+                <dt class="col-sm-4">Uzmanlık Alanı</dt>
+                <dd class="col-sm-8">
+                    @Model.UzmanlikAlani
+                </dd>
+
+                <dt class="col-sm-4">Deneyim Yılı</dt>
+                <dd class="col-sm-8">
+                    @Model.DeneyimYili
+                </dd>
+
+                <dt class="col-sm-4">Durum</dt>
+                <dd class="col-sm-8">
+                    @(Model.AktifMi ? "Aktif" : "Pasif")
+                </dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.Id"
+          method="post"
+          class="mt-3">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Sil
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            İptal
+        </a>
+
+    </form>
+
+</div>

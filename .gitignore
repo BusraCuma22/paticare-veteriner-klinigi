@@ -492,3 +492,5 @@ $RECYCLE.BIN/
 *.db-journal
 *.sqlite
 *.sqlite3
+# User uploaded files
+**/App_Data/

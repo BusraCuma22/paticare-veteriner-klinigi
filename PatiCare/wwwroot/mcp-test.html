@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>PatiCare MCP Client</title>
+    <link rel="stylesheet"
+          href="/lib/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-5">
+
+    <h1 class="text-success">PatiCare MCP Client</h1>
+    <p>Model Context Protocol Test Paneli</p>
+
+    <div class="card p-4 mb-3">
+
+        <button class="btn btn-dark mb-2"
+                onclick="baslat()">
+            MCP Bağlantısı Kur
+        </button>
+
+        <button class="btn btn-primary mb-2"
+                onclick="araclariListele()">
+            Araçları Listele
+        </button>
+
+        <button class="btn btn-success mb-2"
+                onclick="uygunSaatler()">
+            Uygun Saatler
+        </button>
+
+        <button class="btn btn-info mb-2"
+                onclick="asiTakvimi()">
+            Aşı Takvimi
+        </button>
+
+        <label for="tarih">Randevu Tarihi</label>
+        <input type="date" id="tarih"
+               value="2026-12-18"
+               class="form-control mb-2">
+
+        <label for="saat">Randevu Saati</label>
+        <input type="time" id="saat"
+               value="14:00"
+               class="form-control mb-2">
+
+        <button class="btn btn-warning"
+                onclick="randevuOlustur()">
+            Randevu Oluştur
+        </button>
+
+    </div>
+
+    <h4>Sunucu Yanıtı</h4>
+
+    <pre id="sonuc"
+         class="bg-light border rounded p-3"
+         style="white-space: pre-wrap;"></pre>
+
+    <script>let token = null;
+    let protokol = "2025-03-26";
+    let mesajId = 0;
+    let hazir = false;
+
+    function goster(veri) {
+        document.getElementById("sonuc").textContent =
+            typeof veri === "string"
+                ? veri
+                : JSON.stringify(veri, null, 2);
+    }
+
+    async function gonder(method, params = {}, bildirim = false) {
+
+        const mesaj = {
+            jsonrpc: "2.0",
+            method: method,
+            params: params
+        };
+
+        if (!bildirim) {
+            mesaj.id = ++mesajId;
+        }
+
+        const response = await fetch("/mcp", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json, text/event-stream",
+                "X-CSRF-TOKEN": token,
+                "MCP-Protocol-Version": protokol
+            },
+            body: JSON.stringify(mesaj)
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+            throw new Error(
+                "HTTP " + response.status + "\n" + text
+            );
+        }
+
+        if (!text) return null;
+
+        if (response.headers.get("content-type")
+            ?.includes("text/event-stream")) {
+
+            const satirlar = text.split(/\r?\n/);
+
+            for (const satir of satirlar) {
+                if (satir.startsWith("data:")) {
+                    const veri = JSON.parse(
+                        satir.substring(5).trim()
+                    );
+
+                    if (veri.id === mesaj.id) {
+                        if (veri.error)
+                            throw new Error(veri.error.message);
+
+                        return veri;
+                    }
+                }
+            }
+
+            throw new Error("MCP yanıtı bulunamadı.");
+        }
+
+        const veri = JSON.parse(text);
+
+        if (veri.error)
+            throw new Error(veri.error.message);
+
+        return veri;
+    }
+
+    async function baslat() {
+        try {
+            hazir = false;
+
+            const response =
+                await fetch("/api/guvenlik/token");
+
+            if (!response.ok) {
+                throw new Error(
+                    "Önce üye hesabıyla giriş yapınız."
+                );
+            }
+
+            const veri = await response.json();
+            token = veri.token;
+
+            const sonuc = await gonder("initialize", {
+                protocolVersion: protokol,
+                capabilities: {},
+                clientInfo: {
+                    name: "PatiCare Test Client",
+                    version: "1.0.0"
+                }
+            });
+
+            protokol = sonuc.result.protocolVersion;
+
+            await gonder(
+                "notifications/initialized", {}, true
+            );
+
+            hazir = true;
+            goster(sonuc);
+
+        } catch (error) {
+            goster(error.message);
+        }
+    }
+
+    async function calistir(method, params) {
+        try {
+            if (!hazir) {
+                throw new Error(
+                    "Önce MCP bağlantısı kurunuz."
+                );
+            }
+
+            const sonuc = await gonder(method, params);
+            goster(sonuc);
+
+        } catch (error) {
+            goster(error.message);
+        }
+    }
+
+    function araclariListele() {
+        calistir("tools/list", {});
+    }
+
+    function uygunSaatler() {
+        calistir("tools/call", {
+            name: "uygun_saatler",
+            arguments: {
+                veterinerId: 3,
+                hizmetId: 1,
+                tarih: document.getElementById("tarih").value
+            }
+        });
+    }
+
+    function asiTakvimi() {
+        calistir("tools/call", {
+            name: "asi_takvimi",
+            arguments: {
+                evcilHayvanId: 1
+            }
+        });
+    }
+
+    function randevuOlustur() {
+
+        const tarih =
+            document.getElementById("tarih").value;
+
+        const saat =
+            document.getElementById("saat").value;
+
+        if (!confirm(
+            tarih + " " + saat +
+            " için randevu oluşturulsun mu?"
+        )) return;
+
+        calistir("tools/call", {
+            name: "randevu_olustur",
+            arguments: {
+                evcilHayvanId: 1,
+                hizmetId: 1,
+                veterinerId: 3,
+                tarih: tarih,
+                saat: saat,
+                notlar: "MCP test randevusu"
+            }
+        });
+    }</script>
+
+</body>
+</html>

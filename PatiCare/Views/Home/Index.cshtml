@@ -2,24 +2,132 @@
     ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center mt-5">
+<section class="pati-hero">
+    <div class="container">
+        <span class="pati-label">
+            PATİCARE VETERİNER KLİNİĞİ
+        </span>
 
-    <h1 class="display-4 text-success">
-        PatiCare
-    </h1>
+        <h1>
+            Minik Dostlarınız İçin
+            <span>Güvenli Sağlık Hizmeti</span>
+        </h1>
 
-    <h2>
-        Veteriner Kliniği Randevu ve Hasta Takip Sistemi
-    </h2>
+        <p>
+            Evcil hayvanlarınızın sağlığını takip edin,
+            veteriner randevularınızı oluşturun ve
+            aşı takvimlerinizi kolayca yönetin.
+        </p>
 
-    <p class="lead">
-        Minik dostlarınızın sağlığı bizim için değerli.
-    </p>
+        @if (User.IsInRole("Üye"))
+        {
+            <a asp-controller="Randevular"
+               asp-action="Create"
+               class="pati-button">
+                Randevu Al
+            </a>
 
+            <a asp-controller="EvcilHayvanlar"
+               asp-action="Index"
+               class="pati-button-outline">
+                Evcil Hayvanlarım
+            </a>
+        }
+        else if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="pati-button">
+                Yönetim Paneli
+            </a>
+        }
+        else if (User.IsInRole("Veteriner"))
+        {
+            <a asp-controller="Randevular"
+               asp-action="Index"
+               class="pati-button">
+                Randevuları Görüntüle
+            </a>
+        }
+        else if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-area="Identity"
+               asp-page="/Account/Register"
+               class="pati-button">
+                Hemen Kayıt Ol
+            </a>
+
+            <a asp-area="Identity"
+               asp-page="/Account/Login"
+               class="pati-button-outline">
+                Giriş Yap
+            </a>
+        }
+    </div>
+</section>
+
+<section class="pati-services container">
+
+    <div class="text-center mb-5">
+        <span class="pati-label">HİZMETLERİMİZ</span>
+        <h2>Dostlarınız İçin Her Şey</h2>
+        <p class="text-muted">
+            Sağlık takibini tek bir platformdan yönetin.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="pati-card">
+                <span class="pati-icon">🐾</span>
+                <h4>Evcil Hayvan Takibi</h4>
+                <p>
+                    Evcil hayvanlarınızın bilgilerini
+                    güvenli bir şekilde kaydedin.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="pati-card">
+                <span class="pati-icon">📅</span>
+                <h4>Online Randevu</h4>
+                <p>
+                    Uygun veteriner ve saat seçerek
+                    kolayca randevu oluşturun.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="pati-card">
+                <span class="pati-icon">💉</span>
+                <h4>Aşı Takvimi</h4>
+                <p>
+                    Aşı kayıtlarını ve sonraki
+                    aşı tarihlerini takip edin.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="pati-card">
+                <span class="pati-icon">🩺</span>
+                <h4>Muayene Kayıtları</h4>
+                <p>
+                    Muayene sonuçlarına ve sağlık
+                    geçmişine kolayca ulaşın.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="pati-bottom text-center">
+    <h2>Onların Sağlığı, Bizim Önceliğimiz.</h2>
     <p>
-        PatiCare ile veteriner randevularınızı,
-        evcil hayvanlarınızın sağlık bilgilerini
-        ve aşı takvimlerini kolayca yönetebilirsiniz.
+        PatiCare ile dijital veteriner sağlık yönetimi.
     </p>
-
-</div>
+</section>

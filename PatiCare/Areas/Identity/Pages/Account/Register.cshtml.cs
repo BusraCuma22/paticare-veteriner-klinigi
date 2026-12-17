@@ -71,47 +71,41 @@ namespace PatiCare.Areas.Identity.Pages.Account
         /// </summary>
         public class InputModel
         {
-            
             // Kullanıcının adı
             [Required(ErrorMessage = "Ad alanı zorunludur.")]
-            [StringLength(50)]
+            [StringLength(50, ErrorMessage = "Ad en fazla 50 karakter olabilir.")]
             [Display(Name = "Ad")]
             public string Ad { get; set; }
 
             // Kullanıcının soyadı
             [Required(ErrorMessage = "Soyad alanı zorunludur.")]
-            [StringLength(50)]
+            [StringLength(50, ErrorMessage = "Soyad en fazla 50 karakter olabilir.")]
             [Display(Name = "Soyad")]
             public string Soyad { get; set; }
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
-            [Required]
-            [EmailAddress]
-            [Display(Name = "Email")]
+
+            // E-posta adresi
+            [Required(ErrorMessage = "E-posta adresi zorunludur.")]
+            [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi giriniz.")]
+            [Display(Name = "E-posta Adresi")]
             public string Email { get; set; }
 
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
-            [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            // Kullanıcı şifresi
+            [Required(ErrorMessage = "Şifre alanı zorunludur.")]
+            [StringLength(100,
+                ErrorMessage = "Şifre en az {2}, en fazla {1} karakter olmalıdır.",
+                MinimumLength = 6)]
             [DataType(DataType.Password)]
-            [Display(Name = "Password")]
+            [Display(Name = "Şifre")]
             public string Password { get; set; }
 
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
+            // Şifre doğrulama
+            [Required(ErrorMessage = "Şifrenizi tekrar giriniz.")]
             [DataType(DataType.Password)]
-            [Display(Name = "Confirm password")]
-            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            [Display(Name = "Şifre Tekrar")]
+            [Compare(nameof(Password),
+                ErrorMessage = "Girdiğiniz şifreler eşleşmiyor.")]
             public string ConfirmPassword { get; set; }
         }
-
 
         public async Task OnGetAsync(string returnUrl = null)
         {

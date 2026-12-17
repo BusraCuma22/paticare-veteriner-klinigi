@@ -1,8 +1,11 @@
 ﻿<!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - PatiCare</title>
 
     <script type="importmap"></script>
@@ -19,39 +22,85 @@
           asp-append-version="true" />
 </head>
 
-<body>
+<body class="paticare-body">
 
-    <header>
+    <!-- Üst bilgi alanı -->
+    <div class="premium-topbar">
+        <div class="container-fluid premium-topbar-inner">
+            <span>Hayvan sevgisiyle, güvenle.</span>
+            <span>Veteriner Sağlık Yönetim Sistemi</span>
+        </div>
+    </div>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <!-- Navigasyon -->
+    <header class="premium-header">
 
-            <div class="container-fluid">
+        <nav class="navbar navbar-expand-xl navbar-light">
 
-                <a class="navbar-brand"
+            <div class="container-fluid premium-nav-container">
+
+                <a class="navbar-brand premium-brand"
                    asp-area=""
                    asp-controller="Home"
                    asp-action="Index">
-                    PatiCare
+
+                    <span class="premium-logo">
+
+                        <svg viewBox="0 0 48 48"
+                             width="30"
+                             height="30"
+                             fill="currentColor"
+                             aria-hidden="true">
+
+                            <ellipse cx="11" cy="17"
+                                     rx="5" ry="7"
+                                     transform="rotate(-25 11 17)" />
+
+                            <ellipse cx="21" cy="10"
+                                     rx="5" ry="7" />
+
+                            <ellipse cx="32" cy="11"
+                                     rx="5" ry="7" />
+
+                            <ellipse cx="40" cy="21"
+                                     rx="5" ry="7"
+                                     transform="rotate(25 40 21)" />
+
+                            <path d="M24 21 C15 21 8 33 12 39
+                                     C16 45 21 39 24 39
+                                     C29 39 34 45 38 39
+                                     C42 33 33 21 24 21 Z" />
+
+                        </svg>
+
+                    </span>
+
+                    <span class="premium-brand-text">
+                        PatiCare
+                        <small>VETERİNER KLİNİĞİ</small>
+                    </span>
+
                 </a>
 
                 <button class="navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent"
+                        data-bs-target="#patiNavigation"
+                        aria-controls="patiNavigation"
                         aria-expanded="false"
-                        aria-label="Toggle navigation">
+                        aria-label="Menüyü aç">
 
                     <span class="navbar-toggler-icon"></span>
 
                 </button>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="collapse navbar-collapse"
+                     id="patiNavigation">
 
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav mx-auto premium-menu">
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
+                            <a class="nav-link"
                                asp-area=""
                                asp-controller="Home"
                                asp-action="Index">
@@ -59,21 +108,10 @@
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                Gizlilik
-                            </a>
-                        </li>
-
-                        @* Admin menüsü *@
-
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-success fw-bold"
+                                <a class="nav-link"
                                    asp-area=""
                                    asp-controller="Admin"
                                    asp-action="Index">
@@ -82,12 +120,10 @@
                             </li>
                         }
 
-                        @* Üye menüsü *@
-
                         @if (User.IsInRole("Üye"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-success fw-bold"
+                                <a class="nav-link"
                                    asp-area=""
                                    asp-controller="EvcilHayvanlar"
                                    asp-action="Index">
@@ -96,7 +132,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link text-success fw-bold"
+                                <a class="nav-link"
                                    asp-area=""
                                    asp-controller="Randevular"
                                    asp-action="Index">
@@ -105,12 +141,10 @@
                             </li>
                         }
 
-                        @* Veteriner menüsü *@
-
                         @if (User.IsInRole("Veteriner"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-success fw-bold"
+                                <a class="nav-link"
                                    asp-area=""
                                    asp-controller="Randevular"
                                    asp-action="Index">
@@ -118,33 +152,44 @@
                                 </a>
                             </li>
                         }
+
                         @if (User.IsInRole("Admin") ||
-     User.IsInRole("Veteriner") ||
-     User.IsInRole("Üye"))
-{
-    <li class="nav-item">
-        <a class="nav-link text-dark"
-           asp-controller="AsiKayitlari"
-           asp-action="Index">
-            Aşı Kayıtları
-        </a>
-    </li>
-}
-@if (User.IsInRole("Admin") ||
-     User.IsInRole("Veteriner") ||
-     User.IsInRole("Üye"))
-{
-    <li class="nav-item">
-        <a class="nav-link text-dark"
-           asp-controller="MuayeneKayitlari"
-           asp-action="Index">
-            Muayene Kayıtları
-        </a>
-    </li>
-}
+                             User.IsInRole("Veteriner") ||
+                             User.IsInRole("Üye"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="AsiKayitlari"
+                                   asp-action="Index">
+                                    Aşı Kayıtları
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="MuayeneKayitlari"
+                                   asp-action="Index">
+                                    Muayene Kayıtları
+                                </a>
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                Gizlilik
+                            </a>
+                        </li>
+
                     </ul>
 
-                    <partial name="_LoginPartial" />
+                    <div class="premium-account">
+                        <partial name="_LoginPartial" />
+                    </div>
 
                 </div>
 
@@ -154,27 +199,79 @@
 
     </header>
 
-    <div class="container">
+    <!-- Sayfa içeriği -->
+    <div class="container premium-main">
 
-        <main role="main" class="pb-3">
-
+        <main role="main">
             @RenderBody()
-
         </main>
 
     </div>
 
-    <footer class="border-top footer text-muted">
+    <!-- Alt bilgi alanı -->
+    <footer class="premium-footer">
 
         <div class="container">
 
-            &copy; 2026 - PatiCare -
+            <div class="row g-4">
 
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
-                Gizlilik
-            </a>
+                <div class="col-md-5">
+
+                    <h3 class="footer-brand">PatiCare</h3>
+
+                    <p>
+                        Minik dostlarımızın sağlığı için
+                        güvenli, modern ve dijital veteriner
+                        sağlık yönetimi.
+                    </p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Hızlı Bağlantılar</h5>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">
+                        Ana Sayfa
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy">
+                        Gizlilik Politikası
+                    </a>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>PatiCare</h5>
+
+                    <p>
+                        Veteriner Kliniği Randevu ve
+                        Hasta Takip Sistemi
+                    </p>
+
+                    <p>Sakarya, Türkiye</p>
+
+                </div>
+
+            </div>
+
+            <div class="premium-footer-bottom">
+
+                <span>
+                    &copy; 2026 PatiCare.
+                    Tüm hakları saklıdır.
+                </span>
+
+                <span>
+                    Developed by Büşra Cuma
+                </span>
+
+            </div>
 
         </div>
 
@@ -182,7 +279,8 @@
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
 
     <script src="~/js/site.js"
             asp-append-version="true"></script>
@@ -190,4 +288,5 @@
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

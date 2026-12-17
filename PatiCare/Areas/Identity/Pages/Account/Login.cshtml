@@ -1,0 +1,198 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="pc-auth-wrapper">
+
+    <div class="pc-auth-card">
+
+        <!-- Sol marka paneli -->
+        <div class="pc-auth-brand">
+
+            <div class="pc-auth-logo">PatiCare</div>
+
+            <div class="pc-auth-decoration">✦</div>
+
+            <span class="pc-auth-tag">
+                VETERİNER KLİNİĞİ
+            </span>
+
+            <h2>
+                Minik dostlarınız,<br />
+                büyük sevgimiz.
+            </h2>
+
+            <p>
+                Dostlarınızın sağlığı için
+                her zaman yanınızdayız.
+            </p>
+
+            <div class="pc-auth-features">
+                <span>✓ Güvenli hesap yönetimi</span>
+                <span>✓ Kolay randevu oluşturma</span>
+                <span>✓ Sağlık ve aşı takibi</span>
+            </div>
+
+            <div class="pc-auth-brand-footer">
+                Sevgiyle, PatiCare.
+            </div>
+
+        </div>
+
+        <!-- Sağ giriş paneli -->
+        <div class="pc-auth-content">
+
+            <span class="pc-auth-eyebrow">
+                PATİCARE HESABINIZ
+            </span>
+
+            <h1>Hoş Geldiniz!</h1>
+
+            <p class="pc-auth-subtitle">
+                Devam etmek için hesabınıza giriş yapın.
+            </p>
+
+            <form id="account" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"
+                     role="alert">
+                </div>
+
+                <!-- E-posta -->
+                <div class="pc-auth-field">
+
+                    <label asp-for="Input.Email">
+                        E-posta Adresi
+                    </label>
+
+                    <input asp-for="Input.Email"
+                           class="form-control"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="ornek@email.com" />
+
+                    <span asp-validation-for="Input.Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Şifre -->
+                <div class="pc-auth-field">
+
+                    <label asp-for="Input.Password">
+                        Şifre
+                    </label>
+
+                    <input asp-for="Input.Password"
+                           class="form-control"
+                           autocomplete="current-password"
+                           aria-required="true"
+                           placeholder="Şifrenizi giriniz" />
+
+                    <span asp-validation-for="Input.Password"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Beni hatırla ve şifre sıfırlama -->
+                <div class="pc-auth-options">
+
+                    <label class="pc-auth-remember"
+                           asp-for="Input.RememberMe">
+
+                        <input class="form-check-input"
+                               asp-for="Input.RememberMe" />
+
+                        Beni hatırla
+
+                    </label>
+
+                    <a id="forgot-password"
+                       asp-page="./ForgotPassword">
+                        Şifremi unuttum
+                    </a>
+
+                </div>
+
+                <!-- Giriş butonu -->
+                <button id="login-submit"
+                        type="submit"
+                        class="pc-auth-submit">
+
+                    Giriş Yap
+
+                </button>
+
+                <!-- Kayıt bağlantısı -->
+                <div class="pc-auth-divider">
+                    <span>veya</span>
+                </div>
+
+                <p class="pc-auth-register-text">
+                    Henüz hesabınız yok mu?
+                </p>
+
+                <a asp-page="./Register"
+                   asp-route-returnUrl="@Model.ReturnUrl"
+                   class="pc-auth-register-button">
+
+                    Yeni Hesap Oluştur
+
+                </a>
+
+                <div class="pc-auth-confirmation">
+
+                    <a id="resend-confirmation"
+                       asp-page="./ResendEmailConfirmation">
+
+                        E-posta doğrulama bağlantısını
+                        yeniden gönder
+
+                    </a>
+
+                </div>
+
+            </form>
+
+            <!-- Harici giriş sağlayıcıları -->
+            @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+            {
+                <div class="pc-auth-divider">
+                    <span>Diğer giriş seçenekleri</span>
+                </div>
+
+                <form id="external-account"
+                      asp-page="./ExternalLogin"
+                      asp-route-returnUrl="@Model.ReturnUrl"
+                      method="post">
+
+                    @foreach (var provider in Model.ExternalLogins!)
+                    {
+                        <button type="submit"
+                                class="pc-auth-register-button mb-2"
+                                name="provider"
+                                value="@provider.Name">
+
+                            @provider.DisplayName ile giriş yap
+
+                        </button>
+                    }
+
+                </form>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

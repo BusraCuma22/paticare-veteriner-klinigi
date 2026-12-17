@@ -1,125 +1,510 @@
-﻿@{
+﻿@model PatiCare.ViewModels.AdminDashboardViewModel
+@using PatiCare.Models
+
+@{
     ViewData["Title"] = "Yönetim Paneli";
+
+    var moduller = new[]
+    {
+        new {
+            Baslik = "Klinik Yönetimi",
+            Aciklama = "Klinik bilgileri ve çalışma saatleri.",
+            Controller = "Klinik",
+            Ikon = "🏥"
+        },
+        new {
+            Baslik = "Hizmet Yönetimi",
+            Aciklama = "Hizmetler, süreler ve ücretler.",
+            Controller = "Hizmetler",
+            Ikon = "📋"
+        },
+        new {
+            Baslik = "Veteriner Yönetimi",
+            Aciklama = "Veterinerler ve uzmanlık alanları.",
+            Controller = "Veterinerler",
+            Ikon = "🩺"
+        },
+        new {
+            Baslik = "Randevu Yönetimi",
+            Aciklama = "Randevular ve onay işlemleri.",
+            Controller = "Randevular",
+            Ikon = "📅"
+        },
+        new {
+            Baslik = "Aşı Yönetimi",
+            Aciklama = "Aşı kayıtları ve sonraki doz takibi.",
+            Controller = "AsiKayitlari",
+            Ikon = "💉"
+        },
+        new {
+            Baslik = "Muayene Yönetimi",
+            Aciklama = "Teşhis, tedavi ve muayene kayıtları.",
+            Controller = "MuayeneKayitlari",
+            Ikon = "📝"
+        }
+    };
+
+    var istatistikler = new[]
+    {
+        new {
+            Baslik = "Toplam Randevu",
+            Deger = Model.ToplamRandevu,
+            Ikon = "📅"
+        },
+        new {
+            Baslik = "Aktif Veteriner",
+            Deger = Model.AktifVeteriner,
+            Ikon = "🩺"
+        },
+        new {
+            Baslik = "Kayıtlı Hayvan",
+            Deger = Model.KayitliHayvan,
+            Ikon = "🐾"
+        },
+        new {
+            Baslik = "Onay Bekleyen",
+            Deger = Model.OnayBekleyenRandevu,
+            Ikon = "⏳"
+        },
+        new {
+            Baslik = "Aktif Hizmet",
+            Deger = Model.AktifHizmet,
+            Ikon = "📋"
+        },
+        new {
+            Baslik = "Tamamlanan Randevu",
+            Deger = Model.TamamlananRandevu,
+            Ikon = "✓"
+        },
+        new {
+            Baslik = "Toplam Üye",
+            Deger = Model.ToplamUye,
+            Ikon = "👥"
+        }
+    };
 }
 
-<div class="container mt-4">
+<style>
+    .admin-dashboard {
+        padding: 30px 0 60px;
+        color: #10382f;
+    }
 
-    <h1 class="text-success mb-3">
-        Yönetim Paneli
-    </h1>
+    .admin-hero {
+        background: linear-gradient(135deg, #10382f, #176b52);
+        border-radius: 26px;
+        padding: 40px;
+        color: white;
+        margin-bottom: 30px;
+        box-shadow: 0 15px 40px rgba(16, 56, 47, 0.12);
+    }
 
-    <p class="lead">
-        PatiCare yönetim paneline hoş geldiniz.
+    .admin-eyebrow {
+        color: #e1c58b;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+    }
+
+    .admin-hero h1 {
+        color: #ffffff !important;
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .admin-hero p {
+        color: #dce9e1;
+        margin-bottom: 0;
+        line-height: 1.8;
+    }
+
+    .admin-section-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: #10382f;
+        margin-top: 35px;
+        margin-bottom: 18px;
+    }
+
+    .admin-section-description {
+        color: #68776f;
+        margin-bottom: 22px;
+    }
+
+    .admin-stat {
+        background: white;
+        border: 1px solid #e4e9e3;
+        border-radius: 20px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 6px 20px rgba(16, 56, 47, 0.04);
+    }
+
+    .admin-icon {
+        width: 48px;
+        height: 48px;
+        background: #e9f1eb;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 16px;
+    }
+
+    .admin-stat-number {
+        font-size: 36px;
+        font-weight: 800;
+        color: #10382f;
+        line-height: 1.2;
+    }
+
+    .admin-stat-label {
+        color: #68776f;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .admin-module {
+        display: flex;
+        flex-direction: column;
+        background: white;
+        border: 1px solid #e4e9e3;
+        border-radius: 22px;
+        padding: 26px;
+        height: 100%;
+        transition: 0.25s ease;
+    }
+
+        .admin-module:hover {
+            transform: translateY(-4px);
+            border-color: #b5cbbd;
+            box-shadow: 0 12px 30px rgba(16, 56, 47, 0.08);
+        }
+
+        .admin-module h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #10382f;
+        }
+
+        .admin-module p {
+            color: #68776f;
+            line-height: 1.7;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+
+    .admin-module-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 15px;
+        border-top: 1px solid #edf0eb;
+        color: #176b52;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .admin-module-link:hover {
+            color: #10382f;
+        }
+
+    .admin-table-card {
+        background: white;
+        border: 1px solid #e4e9e3;
+        border-radius: 22px;
+        padding: 25px;
+        margin-top: 20px;
+    }
+
+    .admin-table th {
+        color: #68776f;
+        font-size: 13px;
+        font-weight: 600;
+        background: #f6f8f5;
+        padding: 16px;
+        white-space: nowrap;
+    }
+
+    .admin-table td {
+        padding: 16px;
+        vertical-align: middle;
+        color: #10382f;
+    }
+
+    .admin-status {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff3d6;
+        color: #856404;
+    }
+
+    .status-approved {
+        background: #e1f2e7;
+        color: #176b52;
+    }
+
+    .status-completed {
+        background: #e4edf7;
+        color: #315a8c;
+    }
+
+    .status-rejected {
+        background: #fce8e8;
+        color: #a33131;
+    }
+
+    .status-cancelled {
+        background: #eeeeee;
+        color: #666666;
+    }
+
+    .admin-empty {
+        text-align: center;
+        padding: 40px 15px;
+        color: #68776f;
+    }
+
+    .admin-footer-note {
+        text-align: center;
+        color: #68776f;
+        font-size: 13px;
+        margin-top: 35px;
+    }
+
+    @@media (max-width: 576px) {
+        .admin-hero {
+            padding: 25px;
+        }
+
+            .admin-hero h1 {
+                font-size: 26px;
+            }
+
+        .admin-stat {
+            padding: 16px;
+        }
+
+        .admin-stat-number {
+            font-size: 28px;
+        }
+
+        .admin-table-card {
+            padding: 15px;
+        }
+    }
+</style>
+
+<div class="container admin-dashboard">
+
+    <!-- Yönetim paneli karşılama alanı -->
+    <section class="admin-hero">
+
+        <div class="admin-eyebrow">
+            PATİCARE • YÖNETİM MERKEZİ
+        </div>
+
+        <h1>Hoş Geldiniz, Yönetici!</h1>
+
+        <p>
+            Kliniğinizin tüm süreçlerini tek bir merkezden
+            güvenle yönetin ve güncel istatistikleri takip edin.
+        </p>
+
+    </section>
+
+    <!-- Veritabanından gelen istatistikler -->
+    <h2 class="admin-section-title">
+        Genel Bakış
+    </h2>
+
+    <p class="admin-section-description">
+        Kliniğinizin güncel sistem istatistikleri.
     </p>
 
-    <hr />
-
     <div class="row g-3">
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
 
-                    <h5>Aşı Yönetimi</h5>
+        @foreach (var istatistik in istatistikler)
+        {
+            <div class="col-6 col-md-4 col-xl-3">
 
-                    <p>
-                        Aşı kayıtlarını ve sonraki doz
-                        tarihlerini yönetin.
-                    </p>
+                <div class="admin-stat">
 
-                    <a asp-controller="AsiKayitlari"
-                       asp-action="Index"
-                       class="btn btn-success">
-                        Aşıları Yönet
-                    </a>
+                    <div class="admin-icon" aria-hidden="true">
+                        @istatistik.Ikon
+                    </div>
 
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
+                    <div class="admin-stat-number">
+                        @istatistik.Deger
+                    </div>
 
-                    <h5>Muayene Yönetimi</h5>
-
-                    <p>
-                        Muayene kayıtlarını, teşhisleri
-                        ve tedavileri yönetin.
-                    </p>
-
-                    <a asp-controller="MuayeneKayitlari"
-                       asp-action="Index"
-                       class="btn btn-success">
-                        Muayeneleri Yönet
-                    </a>
+                    <div class="admin-stat-label">
+                        @istatistik.Baslik
+                    </div>
 
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5>Klinik Yönetimi</h5>
-                    <a asp-controller="Klinik"
-                       asp-action="Index"
-                       class="btn btn-success">
-                        Kliniği Yönet
-                    </a>
-                    <p>Klinik bilgilerini ve çalışma saatlerini yönetin.</p>
-                </div>
-            </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5>Hizmet Yönetimi</h5>
-                    <p>Hizmetleri, süreleri ve ücretleri yönetin.</p>
-                    <a asp-controller="Hizmetler"
-                       asp-action="Index"
-                       class="btn btn-success">
-                        Hizmetleri Yönet
-                    </a>
-                </div>
             </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5>Veteriner Yönetimi</h5>
-                    <p>Veteriner bilgilerini yönetin.</p>
-                    <a asp-controller="Veterinerler"
-                       asp-action="Index"
-                       class="btn btn-success">
-                        Veterinerleri Yönet
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5>Randevu Yönetimi</h5>
-                    <p>Randevuları görüntüleyin ve yönetin.</p>
-                    <a asp-controller="Randevular"
-   asp-action="Index"
-   class="btn btn-success">
-    Randevuları Yönet
-</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                
-                    <h5>Kullanıcı Yönetimi</h5>
-                    <p>Kullanıcı hesaplarını yönetin.</p>
-                </div>
-            </div>
-        </div>
+        }
 
     </div>
+
+    <!-- Yönetim modülleri -->
+    <h2 class="admin-section-title">
+        Yönetim Modülleri
+    </h2>
+
+    <p class="admin-section-description">
+        Klinik işlemlerine hızlı ve kolay erişim.
+    </p>
+
+    <div class="row g-3">
+
+        @foreach (var modul in moduller)
+        {
+            <div class="col-md-6 col-xl-4">
+
+                <div class="admin-module">
+
+                    <div class="admin-icon" aria-hidden="true">
+                        @modul.Ikon
+                    </div>
+
+                    <h3>@modul.Baslik</h3>
+
+                    <p>@modul.Aciklama</p>
+
+                    <a asp-controller="@modul.Controller"
+                       asp-action="Index"
+                       class="admin-module-link">
+
+                        <span>Yönet</span>
+                        <span aria-hidden="true">→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <!-- Son randevular -->
+    <h2 class="admin-section-title">
+        Son Randevular
+    </h2>
+
+    <p class="admin-section-description">
+        Sisteme en son kaydedilen beş randevu.
+    </p>
+
+    <div class="admin-table-card">
+
+        @if (Model.SonRandevular.Count == 0)
+        {
+            <div class="admin-empty">
+                <p>Henüz kayıtlı randevu bulunmamaktadır.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Hasta</th>
+                            <th>Veteriner</th>
+                            <th>Hizmet</th>
+                            <th>Randevu Tarihi</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var randevu in Model.SonRandevular)
+                        {
+                            var durumSinifi = randevu.Durum switch
+                            {
+                                RandevuDurumu.OnayBekliyor => "status-pending",
+                                RandevuDurumu.Onaylandi => "status-approved",
+                                RandevuDurumu.Tamamlandi => "status-completed",
+                                RandevuDurumu.Reddedildi => "status-rejected",
+                                RandevuDurumu.IptalEdildi => "status-cancelled",
+                                _ => "status-cancelled"
+                            };
+
+                            var durumMetni = randevu.Durum switch
+                            {
+                                RandevuDurumu.OnayBekliyor => "Onay Bekliyor",
+                                RandevuDurumu.Onaylandi => "Onaylandı",
+                                RandevuDurumu.Tamamlandi => "Tamamlandı",
+                                RandevuDurumu.Reddedildi => "Reddedildi",
+                                RandevuDurumu.IptalEdildi => "İptal Edildi",
+                                _ => "Bilinmiyor"
+                            };
+
+                            <tr>
+                                <td>
+                                    <strong>
+                                        @randevu.EvcilHayvan.Ad
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @randevu.Veteriner.ApplicationUser.Ad
+                                    @randevu.Veteriner.ApplicationUser.Soyad
+                                </td>
+
+                                <td>
+                                    @randevu.Hizmet.HizmetAdi
+                                </td>
+
+                                <td>
+                                    @randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    <span class="admin-status @durumSinifi">
+                                        @durumMetni
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+        <a asp-controller="Randevular"
+           asp-action="Index"
+           class="admin-module-link">
+
+            <span>Tüm randevuları görüntüle</span>
+            <span aria-hidden="true">→</span>
+
+        </a>
+
+    </div>
+
+    <div class="admin-footer-note">
+        PatiCare • Veteriner Sağlık Yönetim Sistemi
+    </div>
+
 </div>

@@ -1,86 +1,195 @@
 ﻿@page
 @model RegisterModel
+
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = "Kayıt Ol";
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="pc-register-wrapper">
 
-<div class="row">
-    <div class="col-md-4">
-        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h2>Create a new account.</h2>
-            <hr />
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <!-- Ad alanı -->
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Ad"
-                       class="form-control"
-                       placeholder="Adınız" />
-                <label asp-for="Input.Ad">Ad</label>
-                <span asp-validation-for="Input.Ad"
-                      class="text-danger"></span>
+    <div class="pc-register-card">
+
+        <!-- Sol marka paneli -->
+        <div class="pc-register-brand">
+
+            <div class="pc-register-logo">
+                PatiCare
             </div>
 
-            <!-- Soyad alanı -->
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Soyad"
-                       class="form-control"
-                       placeholder="Soyadınız" />
-                <label asp-for="Input.Soyad">Soyad</label>
-                <span asp-validation-for="Input.Soyad"
-                      class="text-danger"></span>
+            <div class="pc-register-symbol">✦</div>
+
+            <span class="pc-register-label">
+                VETERİNER KLİNİĞİ
+            </span>
+
+            <h2>
+                Sevgiyle başlayan<br />
+                sağlıklı bir yaşam.
+            </h2>
+
+            <p>
+                PatiCare ailesine katılın ve
+                minik dostlarınızın sağlığını
+                güvenle takip edin.
+            </p>
+
+            <div class="pc-register-benefits">
+                <div>✓ Kolay randevu yönetimi</div>
+                <div>✓ Evcil hayvan sağlık takibi</div>
+                <div>✓ Aşı ve muayene kayıtları</div>
+                <div>✓ Güvenli hesap yönetimi</div>
             </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label asp-for="Input.Email">Email</label>
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.Password">Password</label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
-                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
-        </form>
-    </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to register.</h3>
-            <hr />
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">
-                            article
-                            about setting up this ASP.NET application to support logging in via external services
-                        </a>.
-                    </p>
+
+        </div>
+
+        <!-- Sağ kayıt paneli -->
+        <div class="pc-register-content">
+
+            <span class="pc-register-label">
+                PATİCARE AİLESİ
+            </span>
+
+            <h1>Hesap Oluştur</h1>
+
+            <p class="pc-register-description">
+                Minik dostunuz için ilk adımı atın.
+            </p>
+
+            <form id="registerForm"
+                  asp-route-returnUrl="@Model.ReturnUrl"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"
+                     role="alert">
                 </div>
-            }
-                else
-            {
-                <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                    <div>
-                        <p>
-                            @foreach (var provider in Model.ExternalLogins!)
-                            {
-                                <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                            }
-                        </p>
+
+                <!-- Ad ve Soyad -->
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Input.Ad"
+                               class="form-label">
+                            Ad
+                        </label>
+
+                        <input asp-for="Input.Ad"
+                               class="form-control"
+                               autocomplete="given-name"
+                               placeholder="Adınız" />
+
+                        <span asp-validation-for="Input.Ad"
+                              class="text-danger">
+                        </span>
+
                     </div>
-                </form>
-            }
-        }
-    </section>
-</div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Input.Soyad"
+                               class="form-label">
+                            Soyad
+                        </label>
+
+                        <input asp-for="Input.Soyad"
+                               class="form-control"
+                               autocomplete="family-name"
+                               placeholder="Soyadınız" />
+
+                        <span asp-validation-for="Input.Soyad"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- E-posta -->
+                <div class="mb-3">
+
+                    <label asp-for="Input.Email"
+                           class="form-label">
+                        E-posta Adresi
+                    </label>
+
+                    <input asp-for="Input.Email"
+                           class="form-control"
+                           autocomplete="username"
+                           placeholder="ornek@email.com" />
+
+                    <span asp-validation-for="Input.Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Şifre -->
+                <div class="mb-3">
+
+                    <label asp-for="Input.Password"
+                           class="form-label">
+                        Şifre
+                    </label>
+
+                    <input asp-for="Input.Password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           placeholder="Şifrenizi oluşturun" />
+
+                    <span asp-validation-for="Input.Password"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Şifre tekrar -->
+                <div class="mb-4">
+
+                    <label asp-for="Input.ConfirmPassword"
+                           class="form-label">
+                        Şifre Tekrar
+                    </label>
+
+                    <input asp-for="Input.ConfirmPassword"
+                           class="form-control"
+                           autocomplete="new-password"
+                           placeholder="Şifrenizi tekrar giriniz" />
+
+                    <span asp-validation-for="Input.ConfirmPassword"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Kayıt butonu -->
+                <button id="registerSubmit"
+                        type="submit"
+                        class="pc-register-button">
+                    Hesap Oluştur
+                </button>
+
+                <div class="pc-register-divider">
+                    <span>veya</span>
+                </div>
+
+                <div class="pc-register-login">
+
+                    Zaten hesabınız var mı?
+
+                    <a asp-page="./Login"
+                       asp-route-returnUrl="@Model.ReturnUrl">
+                        Giriş Yap
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {

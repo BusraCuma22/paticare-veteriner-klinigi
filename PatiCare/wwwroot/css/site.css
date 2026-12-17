@@ -1,31 +1,1339 @@
+/* PatiCare - Genel Tasarım */
+
+:root {
+    --primary: #198754;
+    --primary-dark: #14532d;
+    --primary-light: #f0fdf4;
+    --background: #f8fafc;
+    --text-color: #263238;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 80px;
+    background-color: var(--background);
+    color: var(--text-color);
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Navigasyon menüsü */
+
+.navbar {
+    background-color: white !important;
+    padding: 15px 0;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-brand {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--primary) !important;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+    .navbar .nav-link:hover {
+        color: var(--primary) !important;
+    }
+
+/* Başlıklar */
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+h1 {
+    color: var(--primary-dark);
+}
+
+/* Kart tasarımı */
+
+.card {
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-header {
+    font-weight: 600;
+    padding: 16px 24px;
+}
+
+/* Butonlar */
+
+.btn {
+    border-radius: 9px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+
+.btn-success {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+    .btn-success:hover {
+        background-color: var(--primary-dark);
+        border-color: var(--primary-dark);
+    }
+
+/* Form elemanları */
+
+.form-control,
+.form-select {
+    border-radius: 9px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+    }
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+/* Tablolar */
+
+.table {
+    background-color: white;
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: var(--primary-dark);
+        color: white;
+        padding: 14px;
+    }
+
+    .table td {
+        padding: 12px;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: var(--primary-light);
+}
+
+/* Durum etiketleri */
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+/* Bildirimler */
+
+.alert {
+    border-radius: 12px;
+}
+
+/* Alt bilgi */
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    line-height: 60px;
+    background-color: white;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 767px) {
+    .card-body {
+        padding: 16px;
+    }
+
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+}
+/* PatiCare - Modern Arayüz Tasarımı */
+
+:root {
+    --pati-green: #176b52;
+    --pati-dark: #123c32;
+    --pati-light: #edf7f2;
+}
+
+body {
+    background-color: #f8faf9;
+    color: #24352e;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Navigasyon */
+
+.navbar {
+    background-color: #ffffff !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+    color: var(--pati-green) !important;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: var(--pati-green) !important;
+    }
+
+/* Ana sayfa */
+
+.pati-hero {
+    background: linear-gradient( 135deg, #edf7f2, #d9eee3 );
+    padding: 85px 30px;
+    border-radius: 24px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.pati-label {
+    display: inline-block;
+    color: var(--pati-green);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.pati-hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 800;
+    color: var(--pati-dark);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+    .pati-hero h1 span {
+        display: block;
+        color: var(--pati-green);
+    }
+
+.pati-hero p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #52675d;
+}
+
+/* Butonlar */
+
+.pati-button,
+.pati-button-outline {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    margin: 5px;
+    transition: 0.2s;
+}
+
+.pati-button {
+    background-color: var(--pati-green);
+    color: white;
+    border: 1px solid var(--pati-green);
+}
+
+    .pati-button:hover {
+        background-color: var(--pati-dark);
+        color: white;
+    }
+
+.pati-button-outline {
+    color: var(--pati-green);
+    border: 1px solid var(--pati-green);
+}
+
+    .pati-button-outline:hover {
+        background-color: var(--pati-green);
+        color: white;
+    }
+
+/* Hizmet kartları */
+
+.pati-services {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.pati-card {
+    background-color: white;
+    padding: 28px 22px;
+    border: 1px solid #e3ebe6;
+    border-radius: 18px;
+    height: 100%;
+    transition: 0.25s;
+}
+
+    .pati-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    }
+
+.pati-icon {
+    display: inline-block;
+    background-color: var(--pati-light);
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.pati-card h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--pati-dark);
+}
+
+.pati-card p {
+    color: #687970;
+    line-height: 1.7;
+}
+
+/* Alt bölüm */
+
+.pati-bottom {
+    background-color: var(--pati-dark);
+    color: white;
+    padding: 45px 20px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 576px) {
+    .pati-hero {
+        padding: 45px 15px;
+    }
+
+    .pati-button,
+    .pati-button-outline {
+        display: block;
+    }
+}
+/* =========================================
+   PATICARE PREMIUM DESIGN SYSTEM
+   ========================================= */
+
+:root {
+    --premium-dark: #123c32;
+    --premium-green: #176b52;
+    --premium-gold: #c6a46b;
+    --premium-cream: #f7f5ef;
+    --premium-white: #ffffff;
+    --premium-text: #263b34;
+    --premium-muted: #718078;
+    --premium-border: #e3e9e4;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body.paticare-body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--premium-cream);
+    color: var(--premium-text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Üst bilgi alanı */
+
+.premium-topbar {
+    background: var(--premium-dark);
+    color: #f4f1e8;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 10px 0;
+}
+
+.premium-topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+/* Navigasyon */
+
+.premium-header {
+    background: white;
+    border-bottom: 1px solid var(--premium-border);
+}
+
+    .premium-header .navbar {
+        padding: 18px 0;
+        box-shadow: none;
+    }
+
+.premium-nav-container {
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+.premium-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.premium-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: var(--premium-dark);
+    color: var(--premium-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.premium-brand-text {
+    color: var(--premium-dark);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+    .premium-brand-text small {
+        display: block;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 1.8px;
+        margin-top: 7px;
+        color: #89764e;
+    }
+
+.premium-menu {
+    gap: 3px;
+}
+
+    .premium-menu .nav-link {
+        color: var(--premium-text) !important;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 11px 12px !important;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+        .premium-menu .nav-link:hover {
+            background: #edf5ef;
+            color: var(--premium-green) !important;
+        }
+
+.premium-account {
+    padding-left: 15px;
+    border-left: 1px solid var(--premium-border);
+}
+
+    .premium-account .nav-link {
+        font-size: 13px;
+        color: var(--premium-dark) !important;
+    }
+
+/* Sayfa içeriği */
+
+.premium-main {
+    flex: 1;
+    padding-top: 35px;
+    padding-bottom: 60px;
+}
+
+h1, h2, h3 {
+    color: var(--premium-dark);
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+/* Kartlar */
+
+.card {
+    border: 1px solid var(--premium-border);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(18, 60, 50, 0.04);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-header {
+    background: #edf5ef;
+    color: var(--premium-dark);
+    border-bottom: 1px solid var(--premium-border);
+}
+
+/* Tablolar */
+
+.table {
+    background: white;
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+    .table thead th {
+        background: var(--premium-dark);
+        color: white;
+        font-weight: 600;
+        padding: 16px 12px;
+        border: none;
+    }
+
+    .table tbody td {
+        padding: 15px 12px;
+        border-color: var(--premium-border);
+    }
+
+    .table tbody tr:hover {
+        background: #f0f6f1;
+    }
+
+.table-responsive {
+    border-radius: 15px;
+    border: 1px solid var(--premium-border);
+}
+
+/* Form elemanları */
+
+.form-control,
+.form-select {
+    border: 1px solid #dce5df;
+    border-radius: 10px;
+    padding: 12px 14px;
+    background-color: white;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--premium-green);
+        box-shadow: 0 0 0 4px rgba(23, 107, 82, 0.10);
+    }
+
+.form-label,
+.control-label {
+    font-weight: 600;
+    color: var(--premium-dark);
+    margin-bottom: 8px;
+}
+
+/* Butonlar */
+
+.btn {
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-primary,
+.btn-success {
+    background: var(--premium-green);
+    border-color: var(--premium-green);
+    color: white;
+}
+
+    .btn-primary:hover,
+    .btn-success:hover {
+        background: var(--premium-dark);
+        border-color: var(--premium-dark);
+        color: white;
+    }
+
+.btn-outline-success {
+    color: var(--premium-green);
+    border-color: var(--premium-green);
+}
+
+    .btn-outline-success:hover {
+        background: var(--premium-green);
+        border-color: var(--premium-green);
+        color: white;
+    }
+
+/* Durum etiketleri */
+
+.badge {
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-weight: 600;
+}
+
+/* Alt bilgi alanı */
+
+.premium-footer {
+    background: var(--premium-dark);
+    color: #c7d6cf;
+    padding: 55px 0 20px;
+}
+
+    .premium-footer .footer-brand {
+        color: white;
+        font-size: 32px;
+        font-weight: 800;
+    }
+
+    .premium-footer h5 {
+        color: var(--premium-gold);
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .premium-footer p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .premium-footer a {
+        display: block;
+        color: #c7d6cf;
+        text-decoration: none;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+        .premium-footer a:hover {
+            color: var(--premium-gold);
+        }
+
+.premium-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 22px;
+    margin-top: 35px;
+    font-size: 12px;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 1199px) {
+
+    .premium-account {
+        border-left: none;
+        padding-left: 0;
+        margin-top: 15px;
+    }
+
+    .premium-menu {
+        padding-top: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .premium-topbar-inner {
+        justify-content: center;
+        text-align: center;
+    }
+
+        .premium-topbar-inner span:last-child {
+            display: none;
+        }
+
+    .premium-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .premium-main {
+        padding-top: 20px;
+    }
+
+    .premium-brand-text {
+        font-size: 23px;
+    }
+}
+/* =========================================
+   PATICARE - PREMIUM AUTHENTICATION DESIGN
+   ========================================= */
+
+.pc-auth-wrapper {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.pc-auth-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1050px;
+    background: #ffffff;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid #e4e9e4;
+    box-shadow: 0 20px 60px rgba(18, 60, 50, 0.10);
+}
+
+/* Sol marka paneli */
+
+.pc-auth-brand {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient( 145deg, #123c32, #176b52 );
+    color: #ffffff;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .pc-auth-brand::before {
+        content: "";
+        position: absolute;
+        width: 330px;
+        height: 330px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        top: -140px;
+        right: -120px;
+        z-index: -1;
+    }
+
+    .pc-auth-brand::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border: 1px solid rgba(198, 164, 107, 0.25);
+        border-radius: 50%;
+        bottom: -100px;
+        left: -100px;
+        z-index: -1;
+    }
+
+.pc-auth-logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 35px;
+    color: #ffffff;
+}
+
+.pc-auth-decoration {
+    font-size: 65px;
+    color: #c6a46b;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.pc-auth-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #e0c28c;
+    margin-bottom: 18px;
+}
+
+.pc-auth-brand h2 {
+    font-size: clamp(30px, 3vw, 43px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.pc-auth-brand p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #d9e8e0;
+}
+
+.pc-auth-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #edf5ef;
+}
+
+.pc-auth-brand-footer {
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #e0c28c;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* Sağ giriş paneli */
+
+.pc-auth-content {
+    padding: 50px 45px;
+    background: #ffffff;
+    min-width: 0;
+}
+
+.pc-auth-eyebrow {
+    color: #92723f;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.pc-auth-content h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #123c32;
+    margin-top: 12px;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.pc-auth-subtitle {
+    font-size: 14px;
+    color: #687970;
+    margin-bottom: 32px;
+}
+
+/* Form alanları */
+
+.pc-auth-field {
+    margin-bottom: 22px;
+}
+
+    .pc-auth-field label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #123c32;
+        margin-bottom: 9px;
+    }
+
+    .pc-auth-field .form-control {
+        width: 100%;
+        min-height: 53px;
+        padding: 14px 16px;
+        border: 1px solid #dce5df;
+        border-radius: 12px;
+        background: #f8faf8;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+        .pc-auth-field .form-control:focus {
+            background: #ffffff;
+            border-color: #176b52;
+            box-shadow: 0 0 0 4px rgba(23, 107, 82, 0.10);
+            outline: none;
+        }
+
+        .pc-auth-field .form-control::placeholder {
+            color: #87958d;
+        }
+
+    .pc-auth-field .text-danger {
+        display: block;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+/* Beni hatırla ve şifremi unuttum */
+
+.pc-auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.pc-auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #52655b;
+    cursor: pointer;
+}
+
+    .pc-auth-remember .form-check-input {
+        margin: 0;
+        cursor: pointer;
+    }
+
+        .pc-auth-remember .form-check-input:checked {
+            background-color: #176b52;
+            border-color: #176b52;
+        }
+
+.pc-auth-options a,
+.pc-auth-confirmation a {
+    color: #176b52;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .pc-auth-options a:hover,
+    .pc-auth-confirmation a:hover {
+        text-decoration: underline;
+    }
+
+/* Giriş butonu */
+
+.pc-auth-submit {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient( 135deg, #176b52, #123c32 );
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(23, 107, 82, 0.18);
+    transition: all 0.2s ease;
+}
+
+    .pc-auth-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(23, 107, 82, 0.25);
+    }
+
+    .pc-auth-submit:active {
+        transform: translateY(0);
+    }
+
+/* Ayırıcı çizgi */
+
+.pc-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #87958d;
+    font-size: 12px;
+}
+
+    .pc-auth-divider::before,
+    .pc-auth-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #e3e9e5;
+    }
+
+/* Yeni hesap oluşturma */
+
+.pc-auth-register-text {
+    text-align: center;
+    color: #687970;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.pc-auth-register-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px;
+    background: #ffffff;
+    border: 1px solid #176b52;
+    border-radius: 12px;
+    color: #176b52;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+    .pc-auth-register-button:hover {
+        background: #edf5ef;
+        color: #123c32;
+        text-decoration: none;
+    }
+
+.pc-auth-confirmation {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px;
+}
+
+/* Klavye erişilebilirliği */
+
+.pc-auth-submit:focus-visible,
+.pc-auth-register-button:focus-visible,
+.pc-auth-content a:focus-visible {
+    outline: 3px solid #c6a46b;
+    outline-offset: 3px;
+}
+
+/* Mobil uyumlu tasarım */
+
+@media (max-width: 768px) {
+
+    .pc-auth-wrapper {
+        padding: 20px 0;
+    }
+
+    .pc-auth-card {
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+    }
+
+    .pc-auth-brand {
+        padding: 35px 25px;
+    }
+
+    .pc-auth-logo {
+        margin-bottom: 20px;
+    }
+
+    .pc-auth-brand h2 {
+        font-size: 30px;
+    }
+
+    .pc-auth-decoration {
+        font-size: 40px;
+    }
+
+    .pc-auth-features {
+        margin-top: 15px;
+    }
+
+    .pc-auth-brand-footer {
+        margin-top: 25px;
+    }
+
+    .pc-auth-content {
+        padding: 35px 25px;
+    }
+
+        .pc-auth-content h1 {
+            font-size: 30px;
+        }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pc-auth-card * {
+        transition: none;
+    }
+
+    .pc-auth-submit:hover {
+        transform: none;
+    }
+}
+/* ========================================
+   PATİCARE - PREMIUM REGISTER DESIGN
+   ======================================== */
+
+.pc-register-wrapper {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 0;
+}
+
+.pc-register-card {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    width: 100%;
+    max-width: 1100px;
+    background: #ffffff;
+    border: 1px solid #e4e7e1;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(18, 62, 53, 0.09);
+}
+
+/* Sol marka paneli */
+
+.pc-register-brand {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient( 145deg, #10382f, #19654f );
+    color: #ffffff;
+    padding: 60px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .pc-register-brand::before {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        top: -140px;
+        right: -120px;
+        pointer-events: none;
+    }
+
+.pc-register-logo {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+}
+
+.pc-register-symbol {
+    font-size: 65px;
+    color: #c9ab72;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.pc-register-label {
+    display: block;
+    color: #92743d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.pc-register-brand .pc-register-label {
+    color: #d8bc85;
+}
+
+.pc-register-brand h2 {
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 25px;
+}
+
+.pc-register-brand p {
+    color: #d9e8e1;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.pc-register-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 35px;
+    color: #e5f1eb;
+    font-size: 15px;
+}
+
+/* Sağ kayıt paneli */
+
+.pc-register-content {
+    padding: 50px 45px;
+}
+
+    .pc-register-content h1 {
+        font-size: 38px;
+        font-weight: 800;
+        color: #123e35;
+        margin-bottom: 10px;
+        letter-spacing: -1px;
+    }
+
+.pc-register-description {
+    color: #758078;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+/* Form alanları */
+
+.pc-register-content .form-label {
+    color: #123e35;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.pc-register-content .form-control {
+    min-height: 54px;
+    padding: 14px 16px;
+    background-color: #f6f8f5;
+    border: 1px solid #dce3dc;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #123e35;
+    transition: all 0.2s ease;
+}
+
+    .pc-register-content .form-control::placeholder {
+        color: #8b9890;
+    }
+
+    .pc-register-content .form-control:focus {
+        background-color: #ffffff;
+        border-color: #19654f;
+        box-shadow: 0 0 0 4px rgba(25, 101, 79, 0.09);
+    }
+
+.pc-register-content .text-danger {
+    font-size: 12px;
+}
+
+/* Kayıt butonu */
+
+.pc-register-button {
+    width: 100%;
+    min-height: 56px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient( 135deg, #19654f, #10382f );
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(18, 62, 53, 0.15);
+    transition: all 0.25s ease;
+}
+
+    .pc-register-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(18, 62, 53, 0.22);
+    }
+
+    .pc-register-button:active {
+        transform: translateY(0);
+    }
+
+/* Ayırıcı çizgi */
+
+.pc-register-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #89948c;
+    font-size: 13px;
+}
+
+    .pc-register-divider::before,
+    .pc-register-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #e2e6df;
+    }
+
+/* Giriş bağlantısı */
+
+.pc-register-login {
+    text-align: center;
+    color: #69756e;
+    font-size: 14px;
+}
+
+    .pc-register-login a {
+        color: #19654f;
+        font-weight: 700;
+        text-decoration: none;
+        margin-left: 5px;
+    }
+
+        .pc-register-login a:hover {
+            color: #10382f;
+            text-decoration: underline;
+        }
+
+/* Mobil uyumluluk */
+
+@media (max-width: 991px) {
+
+    .pc-register-card {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+    .pc-register-brand {
+        padding: 35px;
+    }
+
+        .pc-register-brand h2 {
+            font-size: 30px;
+        }
+
+    .pc-register-logo {
+        margin-bottom: 20px;
+    }
+
+    .pc-register-benefits {
+        display: none;
+    }
+
+    .pc-register-content {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .pc-register-wrapper {
+        padding: 20px 0;
+    }
+
+    .pc-register-card {
+        border-radius: 20px;
+    }
+
+    .pc-register-content {
+        padding: 25px;
+    }
+
+        .pc-register-content h1 {
+            font-size: 30px;
+        }
+
+    .pc-register-brand {
+        padding: 25px;
+    }
 }

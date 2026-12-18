@@ -1,56 +1,138 @@
 @model PatiCare.Models.Hizmet
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Hizmet Sil";
 }
 
-<h1>Delete</h1>
-@if (ViewData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger" role="alert">
-        @ViewData["ErrorMessage"]
+<div class="mb-4">
+
+    <h1>Hizmet Sil</h1>
+
+    <p class="text-muted">
+        Silmek istediğiniz hizmetin bilgilerini kontrol edin.
+    </p>
+
+</div>
+
+<div class="row">
+
+    <div class="col-lg-7 col-md-9">
+
+        <div class="card border-0 rounded-4 shadow-sm">
+
+            <div class="card-body p-4 p-md-5">
+
+                @if (ViewData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @ViewData["ErrorMessage"]
+                    </div>
+                }
+
+                <h4 class="text-danger mb-3">
+                    Silme Onayı
+                </h4>
+
+                <p>
+                    Bu hizmeti silmek istediğinizden emin misiniz?
+                </p>
+
+                <hr class="my-4" />
+
+                <h5 class="text-success mb-4">
+                    Hizmet Bilgileri
+                </h5>
+
+                <dl class="row">
+
+                    <dt class="col-sm-5 text-muted mb-3">
+                        Hizmet Adı
+                    </dt>
+
+                    <dd class="col-sm-7 fw-semibold mb-3">
+                        @Model.HizmetAdi
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted mb-3">
+                        Hizmet Süresi
+                    </dt>
+
+                    <dd class="col-sm-7 mb-3">
+                        @Model.SureDakika dk
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted mb-3">
+                        Hizmet Ücreti
+                    </dt>
+
+                    <dd class="col-sm-7 mb-3">
+                        @Model.Ucret.ToString("N2") TL
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted mb-3">
+                        Durum
+                    </dt>
+
+                    <dd class="col-sm-7 mb-3">
+
+                        @if (Model.AktifMi)
+                        {
+                            <span class="badge rounded-pill bg-success px-3 py-2">
+                                Aktif
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge rounded-pill bg-secondary px-3 py-2">
+                                Pasif
+                            </span>
+                        }
+
+                    </dd>
+
+                </dl>
+
+                <div class="alert alert-warning mt-3"
+                     role="alert">
+
+                    <strong>Dikkat!</strong>
+
+                    <p class="mb-0 mt-1">
+                        Bu işlem geri alınamaz.
+                        Randevu veya veteriner kayıtlarıyla
+                        ilişkili hizmetler silinemez.
+                    </p>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <form asp-action="Delete"
+                      asp-route-id="@Model.Id"
+                      method="post">
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <button type="submit"
+                                class="btn btn-danger px-4 py-2">
+                            Hizmeti Sil
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary px-4 py-2">
+                            İptal
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
     </div>
-}
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>PatiCare.Models.Hizmet</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.HizmetAdi)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.HizmetAdi)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SureDakika)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.SureDakika)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Ucret)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Ucret)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AktifMi)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.AktifMi)
-        </dd>
-    </dl>
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
 </div>

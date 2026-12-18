@@ -4,48 +4,149 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
-<ul class="navbar-nav">
+<ul class="navbar-nav pati-account-menu">
+
     @if (SignInManager.IsSignedIn(User))
     {
+        var kullanici = await UserManager.GetUserAsync(User);
+
+        var adSoyad =
+            $"{kullanici?.Ad} {kullanici?.Soyad}".Trim();
+
+        if (string.IsNullOrWhiteSpace(adSoyad))
+        {
+            adSoyad = User.Identity?.Name ?? "Kullanıcı";
+        }
+
+        var rol = User.IsInRole("Admin")
+            ? "Yönetici"
+            : User.IsInRole("Veteriner")
+                ? "Veteriner"
+                : "Üye";
+
+        <!-- Kullanıcı profil bilgileri -->
+
         <li class="nav-item">
-            <a class="nav-link text-dark"
+
+            <a class="pati-user-profile"
                asp-area="Identity"
                asp-page="/Account/Manage/Index"
                title="Hesabım">
-                Merhaba @User.Identity?.Name!
+
+                <span class="pati-user-avatar">
+
+                    <svg class="pati-account-icon"
+                         viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="8" r="4" />
+
+                        <path d="M4 21v-2
+                        a8 8 0 0 1 16 0v2" />
+
+                    </svg>
+
+                </span>
+
+                <span class="pati-user-info">
+
+                    <strong>@adSoyad</strong>
+
+                    <small>@rol</small>
+
+                </span>
+
             </a>
+
         </li>
 
+        <!-- Çıkış yap -->
+
         <li class="nav-item">
-            <form class="form-inline"
+
+            <form class="pati-logout-form"
                   asp-area="Identity"
                   asp-page="/Account/Logout"
-                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                  method="post">
 
                 <button type="submit"
-                        class="nav-link btn btn-link text-dark">
-                    Çıkış Yap
+                        class="pati-account-btn pati-logout-btn">
+
+                    <svg class="pati-account-icon"
+                         viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="M10 17l5-5-5-5M15 12H3" />
+
+                        <path d="M14 3h5
+                        a2 2 0 0 1 2 2v14
+                        a2 2 0 0 1-2 2h-5" />
+
+                    </svg>
+
+                    <span>Çıkış Yap</span>
+
                 </button>
 
             </form>
+
         </li>
     }
     else
     {
-        <li class="nav-item">
-            <a class="nav-link text-dark"
-               asp-area="Identity"
-               asp-page="/Account/Register">
-                Kayıt Ol
-            </a>
-        </li>
+        <!-- Kayıt ol -->
 
         <li class="nav-item">
-            <a class="nav-link text-dark"
+
+            <a class="pati-account-btn pati-register-btn"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+
+                <svg class="pati-account-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <circle cx="9" cy="7" r="4" />
+
+                    <path d="M2 21v-2
+                    a7 7 0 0 1 14 0v2" />
+
+                    <path d="M19 8v6M16 11h6" />
+
+                </svg>
+
+                <span>Kayıt Ol</span>
+
+            </a>
+
+        </li>
+
+        <!-- Giriş yap -->
+
+        <li class="nav-item">
+
+            <a class="pati-account-btn pati-login-btn"
                asp-area="Identity"
                asp-page="/Account/Login">
-                Giriş Yap
+
+                <svg class="pati-account-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="m10 17 5-5-5-5M15 12H3" />
+
+                    <path d="M14 3h5
+                    a2 2 0 0 1 2 2v14
+                    a2 2 0 0 1-2 2h-5" />
+
+                </svg>
+
+                <span>Giriş Yap</span>
+
             </a>
+
         </li>
     }
+
 </ul>

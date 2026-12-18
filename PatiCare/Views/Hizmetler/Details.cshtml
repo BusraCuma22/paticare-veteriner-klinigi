@@ -1,45 +1,101 @@
 @model PatiCare.Models.Hizmet
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Hizmet Detayları";
 }
 
-<h1>Details</h1>
+<div class="mb-4">
 
-<div>
-    <h4>Hizmet</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.HizmetAdi)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.HizmetAdi)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SureDakika)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.SureDakika)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Ucret)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Ucret)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AktifMi)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.AktifMi)
-        </dd>
-    </dl>
+    <h1>Hizmet Detayları</h1>
+
+    <p class="text-muted">
+        Seçilen hizmetin ayrıntılı bilgilerini görüntüleyin.
+    </p>
+
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="row">
+
+    <div class="col-lg-7 col-md-9">
+
+        <div class="card border-0 rounded-4 shadow-sm">
+
+            <div class="card-body p-4 p-md-5">
+
+                <h4 class="text-success mb-4">
+                    Hizmet Bilgileri
+                </h4>
+
+                <dl class="row">
+
+                    <dt class="col-sm-5 text-muted mb-3">
+                        Hizmet Adı
+                    </dt>
+
+                    <dd class="col-sm-7 fw-semibold mb-3">
+                        @Model.HizmetAdi
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted mb-3">
+                        Hizmet Süresi
+                    </dt>
+
+                    <dd class="col-sm-7 mb-3">
+                        @Model.SureDakika dakika
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted mb-3">
+                        Hizmet Ücreti
+                    </dt>
+
+                    <dd class="col-sm-7 fw-semibold mb-3">
+                        @Model.Ucret.ToString("N2") TL
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted mb-3">
+                        Durum
+                    </dt>
+
+                    <dd class="col-sm-7 mb-3">
+
+                        @if (Model.AktifMi)
+                        {
+                            <span class="badge rounded-pill bg-success px-3 py-2">
+                                Aktif
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge rounded-pill bg-secondary px-3 py-2">
+                                Pasif
+                            </span>
+                        }
+
+                    </dd>
+
+                </dl>
+
+                <hr class="my-4" />
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-success px-4 py-2">
+                        Düzenle
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary px-4 py-2">
+                        Hizmet Listesine Dön
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

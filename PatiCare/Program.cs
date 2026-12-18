@@ -96,6 +96,9 @@ else
 
 app.UseHttpsRedirection();
 
+// Statik dosyaların sunulması
+app.UseStaticFiles();
+
 app.UseRouting();
 
 // Kimlik doğrulama

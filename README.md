@@ -22,8 +22,8 @@ Proje, Web Programlama dersi kapsamında bireysel olarak geliştirilmiştir.
 | Bölüm | Bilgisayar Mühendisliği |
 | Ders | Web Programlama |
 | Proje Türü | Bireysel |
-| GitHub | \[BusraCuma22](https://github.com/BusraCuma22) |
-| Proje Deposu | \[PatiCare](https://github.com/BusraCuma22/paticare-veteriner-klinigi) |
+| GitHub | [BusraCuma22](https://github.com/BusraCuma22) |
+| Proje Deposu | [PatiCare](https://github.com/BusraCuma22/paticare-veteriner-klinigi) |
 
 
 
@@ -249,21 +249,21 @@ Proje MVC ve Service Layer yaklaşımı kullanılarak geliştirilmiştir.
 
 flowchart TD
 
-    A\["Web Arayüzü / Razor Views"] --> B\["MVC Controllers"]
+    A["Web Arayüzü / Razor Views"] --> B["MVC Controllers"]
 
-    C\["REST API İstemcisi"] --> D\["API Controllers"]
+    C["REST API İstemcisi"] --> D["API Controllers"]
 
-    E\["MCP İstemcisi"] --> F\["MCP Tools"]
+    E["MCP İstemcisi"] --> F["MCP Tools"]
 
-    B --> G\["Service Layer"]
+    B --> G["Service Layer"]
 
     D --> G
 
     F --> G
 
-    G --> H\["Entity Framework Core"]
+    G --> H["Entity Framework Core"]
 
-    H --> I\[("SQLite")]
+    H --> I[("SQLite")]
 
 ```
 
@@ -363,7 +363,7 @@ erDiagram
 
 
 
-\[Ayrıntılı ER Diyagramı](docs/ER-Diagram.md)
+[Ayrıntılı ER Diyagramı](docs/ER-Diagram.md)
 
 
 
@@ -465,7 +465,7 @@ Başarılı istekte HTTP 200 OK durum kodu ve kullanıcının yetkisi kapsamınd
 
 
 
-!\[REST API GET](docs/screenshots/16-rest-api-get.png)
+![REST API GET](docs/screenshots/16-rest-api-get.png)
 
 
 
@@ -539,7 +539,7 @@ HTTP Status: 201 Created
 
 
 
-!\[REST API POST](docs/screenshots/17-rest-api-post.png)
+![REST API POST](docs/screenshots/17-rest-api-post.png)
 
 
 
@@ -565,7 +565,7 @@ Seçilen randevu saati uygun değildir.
 
 
 
-!\[Randevu Çakışma Testi](docs/screenshots/18-rest-api-conflict.png)
+![Randevu Çakışma Testi](docs/screenshots/18-rest-api-conflict.png)
 
 
 
@@ -669,7 +669,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[MCP Bağlantısı](docs/screenshots/19-mcp-connection.png)
+![MCP Bağlantısı](docs/screenshots/19-mcp-connection.png)
 
 
 
@@ -677,7 +677,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[MCP Tools](docs/screenshots/20-mcp-tools.png)
+![MCP Tools](docs/screenshots/20-mcp-tools.png)
 
 
 
@@ -685,7 +685,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[MCP Uygun Saatler](docs/screenshots/21-mcp-available-times.png)
+![MCP Uygun Saatler](docs/screenshots/21-mcp-available-times.png)
 
 
 
@@ -693,7 +693,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[MCP Aşı Takvimi](docs/screenshots/22-mcp-vaccination-calendar.png)
+![MCP Aşı Takvimi](docs/screenshots/22-mcp-vaccination-calendar.png)
 
 
 
@@ -701,7 +701,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[MCP Randevu Oluşturma](docs/screenshots/23-mcp-create-appointment.png)
+![MCP Randevu Oluşturma](docs/screenshots/23-mcp-create-appointment.png)
 
 
 
@@ -713,7 +713,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Ana Sayfa](docs/screenshots/01-homepage.png)
+![Ana Sayfa](docs/screenshots/01-homepage.png)
 
 
 
@@ -721,7 +721,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Giriş Yap](docs/screenshots/02-login.png)
+![Giriş Yap](docs/screenshots/02-login.png)
 
 
 
@@ -729,7 +729,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Kayıt Ol](docs/screenshots/03-register.png)
+![Kayıt Ol](docs/screenshots/03-register.png)
 
 
 
@@ -737,7 +737,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Yönetim Paneli](docs/screenshots/04-admin-dashboard.png)
+![Yönetim Paneli](docs/screenshots/04-admin-dashboard.png)
 
 
 
@@ -745,7 +745,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Klinik Yönetimi](docs/screenshots/05-clinic-management.png)
+![Klinik Yönetimi](docs/screenshots/05-clinic-management.png)
 
 
 
@@ -753,7 +753,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Klinik Çalışma Saatleri](docs/screenshots/06-clinic-working-hours.png)
+![Klinik Çalışma Saatleri](docs/screenshots/06-clinic-working-hours.png)
 
 
 
@@ -761,7 +761,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Hizmet Yönetimi](docs/screenshots/07-service-management.png)
+![Hizmet Yönetimi](docs/screenshots/07-service-management.png)
 
 
 
@@ -769,7 +769,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Veteriner Yönetimi](docs/screenshots/08-veterinarian-management.png)
+![Veteriner Yönetimi](docs/screenshots/08-veterinarian-management.png)
 
 
 
@@ -777,7 +777,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Veteriner Hizmetleri](docs/screenshots/09-veterinarian-services.png)
+![Veteriner Hizmetleri](docs/screenshots/09-veterinarian-services.png)
 
 
 
@@ -785,7 +785,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Veteriner Çalışma Saatleri](docs/screenshots/10-veterinarian-working-hours.png)
+![Veteriner Çalışma Saatleri](docs/screenshots/10-veterinarian-working-hours.png)
 
 
 
@@ -793,7 +793,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Evcil Hayvan Yönetimi](docs/screenshots/11-pet-management.png)
+![Evcil Hayvan Yönetimi](docs/screenshots/11-pet-management.png)
 
 
 
@@ -801,7 +801,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Randevu Oluşturma](docs/screenshots/12-appointment-create.png)
+![Randevu Oluşturma](docs/screenshots/12-appointment-create.png)
 
 
 
@@ -809,7 +809,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Randevu Yönetimi](docs/screenshots/13-appointment-management.png)
+![Randevu Yönetimi](docs/screenshots/13-appointment-management.png)
 
 
 
@@ -817,7 +817,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Aşı Kayıtları](docs/screenshots/14-vaccination-records.png)
+![Aşı Kayıtları](docs/screenshots/14-vaccination-records.png)
 
 
 
@@ -825,7 +825,7 @@ Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla 
 
 
 
-!\[Muayene Kayıtları](docs/screenshots/15-examination-records.png)
+![Muayene Kayıtları](docs/screenshots/15-examination-records.png)
 
 
 
@@ -1048,7 +1048,7 @@ Geliştirme aşamaları düzenli commit işlemleriyle kayıt altına alınmışt
 
 
 
-\[Commit Geçmişi](https://github.com/BusraCuma22/paticare-veteriner-klinigi/commits/main/)
+[Commit Geçmişi](https://github.com/BusraCuma22/paticare-veteriner-klinigi/commits/main/)
 
 
 
@@ -1056,23 +1056,23 @@ Geliştirme aşamaları düzenli commit işlemleriyle kayıt altına alınmışt
 
 
 
-\- \[ASP.NET Core Documentation](https://learn.microsoft.com/aspnet/core/)
+\- [ASP.NET Core Documentation](https://learn.microsoft.com/aspnet/core/)
 
-\- \[Entity Framework Core Documentation](https://learn.microsoft.com/ef/core/)
+\- [Entity Framework Core Documentation](https://learn.microsoft.com/ef/core/)
 
-\- \[ASP.NET Core Identity](https://learn.microsoft.com/aspnet/core/security/authentication/identity)
+\- [ASP.NET Core Identity](https://learn.microsoft.com/aspnet/core/security/authentication/identity)
 
-\- \[SQLite Documentation](https://www.sqlite.org/docs.html)
+\- [SQLite Documentation](https://www.sqlite.org/docs.html)
 
-\- \[Bootstrap Documentation](https://getbootstrap.com/docs/5.3/)
+\- [Bootstrap Documentation](https://getbootstrap.com/docs/5.3/)
 
-\- \[Model Context Protocol](https://modelcontextprotocol.io/)
+\- [Model Context Protocol](https://modelcontextprotocol.io/)
 
-\- \[MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk)
+\- [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk)
 
-\- \[Git Documentation](https://git-scm.com/doc)
+\- [Git Documentation](https://git-scm.com/doc)
 
-\- \[Mermaid Documentation](https://mermaid.js.org/)
+\- [Mermaid Documentation](https://mermaid.js.org/)
 
 
 
@@ -1105,6 +1105,7 @@ Proje kapsamında MVC mimarisi, ilişkisel veritabanı tasarımı, servis katman
 
 
 \*\*2026 – Web Programlama Dersi\*\*
+
 
 
 

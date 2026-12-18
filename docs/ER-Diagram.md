@@ -1,4 +1,4 @@
-\# PatiCare - Veritabanı ER Diyagramı
+﻿# PatiCare - Veritabanı ER Diyagramı
 
 
 
@@ -10,35 +10,35 @@ PatiCare projesinin veritabanı ilişkileri, Entity Framework Core Fluent API ku
 
 erDiagram
 
-&#x20;   AspNetUsers ||--o| Veterinerler : "veteriner profili"
+    AspNetUsers ||--o| Veterinerler : "veteriner profili"
 
-&#x20;   AspNetUsers ||--o{ EvcilHayvanlar : "sahip olur"
+    AspNetUsers ||--o{ EvcilHayvanlar : "sahip olur"
 
-&#x20;   Klinikler ||--o{ KlinikCalismaSaatleri : "calisma saatleri"
+    Klinikler ||--o{ KlinikCalismaSaatleri : "calisma saatleri"
 
-&#x20;   Veterinerler ||--o{ VeterinerCalismaSaatleri : "calisma saatleri"
+    Veterinerler ||--o{ VeterinerCalismaSaatleri : "calisma saatleri"
 
-&#x20;   Veterinerler ||--o{ VeterinerHizmetler : "hizmet verir"
+    Veterinerler ||--o{ VeterinerHizmetler : "hizmet verir"
 
-&#x20;   Hizmetler ||--o{ VeterinerHizmetler : "atanir"
+    Hizmetler ||--o{ VeterinerHizmetler : "atanir"
 
-&#x20;   EvcilHayvanlar ||--o{ Randevular : "randevu alir"
+    EvcilHayvanlar ||--o{ Randevular : "randevu alir"
 
-&#x20;   Veterinerler ||--o{ Randevular : "randevu yonetir"
+    Veterinerler ||--o{ Randevular : "randevu yonetir"
 
-&#x20;   Hizmetler ||--o{ Randevular : "secilir"
+    Hizmetler ||--o{ Randevular : "secilir"
 
-&#x20;   EvcilHayvanlar ||--o{ AsiKayitlari : "asi kayitlari"
+    EvcilHayvanlar ||--o{ AsiKayitlari : "asi kayitlari"
 
-&#x20;   Veterinerler ||--o{ AsiKayitlari : "asi uygular"
+    Veterinerler ||--o{ AsiKayitlari : "asi uygular"
 
-&#x20;   Randevular ||--o| MuayeneKayitlari : "muayene kaydi"
+    Randevular ||--o| MuayeneKayitlari : "muayene kaydi"
 
 ```
 
 
 
-\## Veritabanı Tasarım Özellikleri
+## Veritabanı Tasarım Özellikleri
 
 
 
@@ -60,11 +60,12 @@ erDiagram
 
 
 
-\## Not
+## Not
 
 
 
 Diyagramda uygulamanın temel tabloları ve kullanıcı tablosu gösterilmektedir. ASP.NET Core Identity sisteminin diğer yardımcı tabloları diyagrama dahil edilmemiştir.
+
 
 
 

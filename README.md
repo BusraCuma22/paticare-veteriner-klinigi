@@ -1,1178 +1,1111 @@
-# \# PatiCare – Veteriner Kliniği Randevu ve Hasta Takip Sistemi
+﻿# PatiCare – Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-# 
 
-# PatiCare, veteriner kliniklerinin randevu, evcil hayvan, aşı, muayene, hizmet ve çalışma saatleri süreçlerini dijital ortamda yönetmek amacıyla geliştirilmiş bir web uygulamasıdır.
 
-# 
+PatiCare, veteriner kliniklerinin randevu, evcil hayvan, aşı, muayene, hizmet ve çalışma saatleri süreçlerini dijital ortamda yönetmek amacıyla geliştirilmiş bir web uygulamasıdır.
 
-# Proje, Web Programlama dersi kapsamında bireysel olarak geliştirilmiştir.
 
-# 
 
-# \## 1. Öğrenci Bilgileri
+Proje, Web Programlama dersi kapsamında bireysel olarak geliştirilmiştir.
 
-# 
 
-# | Bilgi | Açıklama |
 
-# |---|---|
+## 1. Öğrenci Bilgileri
 
-# | Ad Soyad | Büşra Cuma |
 
-# | Öğrenci Numarası | b221210552 |
 
-# | Grup | 1A |
+| Bilgi | Açıklama |
+|---|---|
+| Ad Soyad | Büşra Cuma |
+| Öğrenci Numarası | b221210552 |
+| Grup | 1A |
+| Bölüm | Bilgisayar Mühendisliği |
+| Ders | Web Programlama |
+| Proje Türü | Bireysel |
+| GitHub | \[BusraCuma22](https://github.com/BusraCuma22) |
+| Proje Deposu | \[PatiCare](https://github.com/BusraCuma22/paticare-veteriner-klinigi) |
 
-# | Bölüm | Bilgisayar Mühendisliği |
 
-# | Ders | Web Programlama |
 
-# | Proje Türü | Bireysel |
+## 2. Projenin Amacı
 
-# | GitHub | \[BusraCuma22](https://github.com/BusraCuma22) |
 
-# | Proje Deposu | \[PatiCare](https://github.com/BusraCuma22/paticare-veteriner-klinigi) |
 
-# 
+PatiCare, veteriner kliniklerinde gerçekleştirilen işlemleri merkezi bir sistem üzerinden yönetmeyi amaçlamaktadır.
 
-# \## 2. Projenin Amacı
 
-# 
 
-# PatiCare, veteriner kliniklerinde gerçekleştirilen işlemleri merkezi bir sistem üzerinden yönetmeyi amaçlamaktadır.
+\- Randevu süreçlerinin dijitalleştirilmesi.
 
-# 
+\- Randevu çakışmalarının önlenmesi.
 
-# \- Randevu süreçlerinin dijitalleştirilmesi.
+\- Evcil hayvan sağlık bilgilerinin düzenli olarak saklanması.
 
-# \- Randevu çakışmalarının önlenmesi.
+\- Aşı ve muayene kayıtlarının takip edilmesi.
 
-# \- Evcil hayvan sağlık bilgilerinin düzenli olarak saklanması.
+\- Veterinerlerin hizmet ve çalışma saatlerinin yönetilmesi.
 
-# \- Aşı ve muayene kayıtlarının takip edilmesi.
+\- REST API ve MCP aracılığıyla sistem işlevlerine erişim sağlanması.
 
-# \- Veterinerlerin hizmet ve çalışma saatlerinin yönetilmesi.
 
-# \- REST API ve MCP aracılığıyla sistem işlevlerine erişim sağlanması.
 
-# 
+## 3. Kullanılan Teknolojiler
 
-# \## 3. Kullanılan Teknolojiler
 
-# 
 
-# | Teknoloji | Kullanım Amacı |
+| Teknoloji | Kullanım Amacı |
+|---|---|
+| ASP.NET Core MVC | Web uygulaması geliştirme |
+| .NET 10 LTS | Uygulama platformu |
+| C# | Backend programlama |
+| Entity Framework Core | Veritabanı işlemleri |
+| SQLite | İlişkisel veritabanı |
+| Code First | Veritabanı modelleme |
+| EF Core Migrations | Veritabanı şema yönetimi |
+| ASP.NET Core Identity | Kimlik doğrulama ve yetkilendirme |
+| LINQ | Veri sorgulama ve filtreleme |
+| Razor Views | Dinamik kullanıcı arayüzleri |
+| Bootstrap 5 | Responsive arayüz tasarımı |
+| HTML5 / CSS3 | Sayfa yapısı ve tasarım |
+| JavaScript / jQuery | İstemci tarafı işlemleri |
+| REST API | HTTP tabanlı veri erişimi |
+| JSON | Veri aktarımı |
+| ModelContextProtocol.AspNetCore | MCP sunucu entegrasyonu |
+| Git / GitHub | Sürüm kontrolü |
 
-# |---|---|
 
-# | ASP.NET Core MVC | Web uygulaması geliştirme |
 
-# | .NET 10 LTS | Uygulama platformu |
+## 4. Kullanıcı Rolleri
 
-# | C# | Backend programlama |
 
-# | Entity Framework Core | Veritabanı işlemleri |
 
-# | SQLite | İlişkisel veritabanı |
+### Admin
 
-# | Code First | Veritabanı modelleme |
 
-# | EF Core Migrations | Veritabanı şema yönetimi |
 
-# | ASP.NET Core Identity | Kimlik doğrulama ve yetkilendirme |
+\- Yönetim paneline erişim.
 
-# | LINQ | Veri sorgulama ve filtreleme |
+\- Klinik bilgilerinin yönetimi.
 
-# | Razor Views | Dinamik kullanıcı arayüzleri |
+\- Klinik çalışma saatlerinin düzenlenmesi.
 
-# | Bootstrap 5 | Responsive arayüz tasarımı |
+\- Hizmet ekleme, listeleme, güncelleme ve silme.
 
-# | HTML5 / CSS3 | Sayfa yapısı ve tasarım |
+\- Veteriner hesaplarının yönetimi.
 
-# | JavaScript / jQuery | İstemci tarafı işlemleri |
+\- Veterinerlere hizmet atanması.
 
-# | REST API | HTTP tabanlı veri erişimi |
+\- Veteriner çalışma saatlerinin düzenlenmesi.
 
-# | JSON | Veri aktarımı |
+\- Randevu, aşı ve muayene kayıtlarının yönetimi.
 
-# | ModelContextProtocol.AspNetCore | MCP sunucu entegrasyonu |
 
-# | Git / GitHub | Sürüm kontrolü |
 
-# 
+### Veteriner
 
-# \## 4. Kullanıcı Rolleri
 
-# 
 
-# \### Admin
+\- Kendisine ait randevuların görüntülenmesi.
 
-# 
+\- Randevu onaylama ve reddetme.
 
-# \- Yönetim paneline erişim.
+\- Uygun durumdaki randevuların tamamlanması.
 
-# \- Klinik bilgilerinin yönetimi.
+\- Yetkisi kapsamındaki aşı kayıtlarının yönetimi.
 
-# \- Klinik çalışma saatlerinin düzenlenmesi.
+\- Tamamlanan randevular için muayene kaydı oluşturulması.
 
-# \- Hizmet ekleme, listeleme, güncelleme ve silme.
 
-# \- Veteriner hesaplarının yönetimi.
 
-# \- Veterinerlere hizmet atanması.
+### Üye
 
-# \- Veteriner çalışma saatlerinin düzenlenmesi.
 
-# \- Randevu, aşı ve muayene kayıtlarının yönetimi.
 
-# 
+\- Hesap oluşturma ve giriş yapma.
 
-# \### Veteriner
+\- Kendi evcil hayvanlarını yönetme.
 
-# 
+\- Evcil hayvan fotoğrafı yükleme.
 
-# \- Kendisine ait randevuların görüntülenmesi.
+\- Hizmet ve veteriner seçme.
 
-# \- Randevu onaylama ve reddetme.
+\- Uygun randevu saatlerini görüntüleme.
 
-# \- Uygun durumdaki randevuların tamamlanması.
+\- Randevu oluşturma ve iptal etme.
 
-# \- Yetkisi kapsamındaki aşı kayıtlarının yönetimi.
+\- Kendi hayvanlarının aşı ve muayene kayıtlarını görüntüleme.
 
-# \- Tamamlanan randevular için muayene kaydı oluşturulması.
 
-# 
 
-# \### Üye
+## 5. Sistem Modülleri
 
-# 
 
-# \- Hesap oluşturma ve giriş yapma.
 
-# \- Kendi evcil hayvanlarını yönetme.
+### Klinik Yönetimi
 
-# \- Evcil hayvan fotoğrafı yükleme.
 
-# \- Hizmet ve veteriner seçme.
 
-# \- Uygun randevu saatlerini görüntüleme.
+Klinik adı, adresi, telefon numarası, e-posta adresi ve haftalık çalışma saatleri yönetilmektedir.
 
-# \- Randevu oluşturma ve iptal etme.
 
-# \- Kendi hayvanlarının aşı ve muayene kayıtlarını görüntüleme.
 
-# 
+### Hizmet Yönetimi
 
-# \## 5. Sistem Modülleri
 
-# 
 
-# \### Klinik Yönetimi
+Hizmet adı, süresi, ücreti ve aktiflik durumu yönetilmektedir.
 
-# 
 
-# Klinik adı, adresi, telefon numarası, e-posta adresi ve haftalık çalışma saatleri yönetilmektedir.
 
-# 
+### Veteriner Yönetimi
 
-# \### Hizmet Yönetimi
 
-# 
 
-# Hizmet adı, süresi, ücreti ve aktiflik durumu yönetilmektedir.
+Veterinerlerin kullanıcı hesapları, uzmanlık alanları, deneyim bilgileri, sundukları hizmetler ve çalışma saatleri yönetilmektedir.
 
-# 
 
-# \### Veteriner Yönetimi
 
-# 
+### Evcil Hayvan Yönetimi
 
-# Veterinerlerin kullanıcı hesapları, uzmanlık alanları, deneyim bilgileri, sundukları hizmetler ve çalışma saatleri yönetilmektedir.
 
-# 
 
-# \### Evcil Hayvan Yönetimi
+Hayvan adı, türü, ırkı, doğum tarihi, kilosu ve isteğe bağlı fotoğrafı kaydedilmektedir.
 
-# 
 
-# Hayvan adı, türü, ırkı, doğum tarihi, kilosu ve isteğe bağlı fotoğrafı kaydedilmektedir.
 
-# 
+Her üye yalnızca kendisine ait hayvanlar üzerinde işlem yapabilmektedir.
 
-# Her üye yalnızca kendisine ait hayvanlar üzerinde işlem yapabilmektedir.
 
-# 
 
-# \### Randevu Yönetimi
+### Randevu Yönetimi
 
-# 
 
-# Randevu oluşturulurken aşağıdaki kontroller uygulanmaktadır:
 
-# 
+Randevu oluşturulurken aşağıdaki kontroller uygulanmaktadır:
 
-# \- Hayvanın ilgili üyeye ait olması.
 
-# \- Hizmetin ve veterinerin aktif olması.
 
-# \- Veterinerin seçilen hizmeti sunması.
+\- Hayvanın ilgili üyeye ait olması.
 
-# \- Klinik ve veteriner çalışma saatlerinin uygun olması.
+\- Hizmetin ve veterinerin aktif olması.
 
-# \- Randevu tarihinin ve saatinin geçmişte olmaması.
+\- Veterinerin seçilen hizmeti sunması.
 
-# \- Hizmet süresinin çalışma saatleri içerisinde kalması.
+\- Klinik ve veteriner çalışma saatlerinin uygun olması.
 
-# \- Veteriner ve evcil hayvan için randevu çakışmasının bulunmaması.
+\- Randevu tarihinin ve saatinin geçmişte olmaması.
 
-# 
+\- Hizmet süresinin çalışma saatleri içerisinde kalması.
 
-# Randevu süresi ve ücreti sunucu tarafında belirlenmektedir.
+\- Veteriner ve evcil hayvan için randevu çakışmasının bulunmaması.
 
-# 
 
-# Randevu durumları:
 
-# 
+Randevu süresi ve ücreti sunucu tarafında belirlenmektedir.
 
-# \- Onay Bekliyor
 
-# \- Onaylandı
 
-# \- Reddedildi
+Randevu durumları:
 
-# \- Tamamlandı
 
-# \- İptal Edildi
 
-# 
+\- Onay Bekliyor
 
-# \### Aşı Takip Sistemi
+\- Onaylandı
 
-# 
+\- Reddedildi
 
-# Evcil hayvanların aşı adı, aşı tarihi, sonraki doz tarihi ve ilgili notları kaydedilmektedir.
+\- Tamamlandı
 
-# 
+\- İptal Edildi
 
-# \### Muayene Takip Sistemi
 
-# 
 
-# Tamamlanan randevular için teşhis, tedavi, muayene notları ve öneriler kaydedilmektedir.
+### Aşı Takip Sistemi
 
-# 
 
-# \## 6. Yazılım Mimarisi
 
-# 
+Evcil hayvanların aşı adı, aşı tarihi, sonraki doz tarihi ve ilgili notları kaydedilmektedir.
 
-# Proje MVC ve Service Layer yaklaşımı kullanılarak geliştirilmiştir.
 
-# 
 
-# ```mermaid
+### Muayene Takip Sistemi
 
-# flowchart TD
 
-# &#x20;   A\["Web Arayüzü / Razor Views"] --> B\["MVC Controllers"]
 
-# &#x20;   C\["REST API İstemcisi"] --> D\["API Controllers"]
+Tamamlanan randevular için teşhis, tedavi, muayene notları ve öneriler kaydedilmektedir.
 
-# &#x20;   E\["MCP İstemcisi"] --> F\["MCP Tools"]
 
-# &#x20;   B --> G\["Service Layer"]
 
-# &#x20;   D --> G
+## 6. Yazılım Mimarisi
 
-# &#x20;   F --> G
 
-# &#x20;   G --> H\["Entity Framework Core"]
 
-# &#x20;   H --> I\[("SQLite")]
+Proje MVC ve Service Layer yaklaşımı kullanılarak geliştirilmiştir.
 
-# ```
 
-# 
 
-# MVC, REST API ve MCP işlemlerinde ortak iş kurallarının kullanılması amacıyla servis katmanı oluşturulmuştur.
+```mermaid
 
-# 
+flowchart TD
 
-# \### Proje Klasör Yapısı
+    A\["Web Arayüzü / Razor Views"] --> B\["MVC Controllers"]
 
-# 
+    C\["REST API İstemcisi"] --> D\["API Controllers"]
 
-# ```text
+    E\["MCP İstemcisi"] --> F\["MCP Tools"]
 
-# paticare-veteriner-klinigi/
+    B --> G\["Service Layer"]
 
-# ├── PatiCare/
+    D --> G
 
-# │   ├── Areas/
+    F --> G
 
-# │   ├── Controllers/
+    G --> H\["Entity Framework Core"]
 
-# │   ├── Data/
+    H --> I\[("SQLite")]
 
-# │   │   └── Migrations/
+```
 
-# │   ├── Models/
 
-# │   ├── Services/
 
-# │   ├── Views/
+MVC, REST API ve MCP işlemlerinde ortak iş kurallarının kullanılması amacıyla servis katmanı oluşturulmuştur.
 
-# │   ├── wwwroot/
 
-# │   ├── Program.cs
 
-# │   └── PatiCare.csproj
+### Proje Klasör Yapısı
 
-# ├── docs/
 
-# │   ├── screenshots/
 
-# │   └── ER-Diagram.md
+```text
 
-# ├── global.json
+paticare-veteriner-klinigi/
 
-# ├── .gitignore
+├── PatiCare/
 
-# └── README.md
+│   ├── Areas/
 
-# ```
+│   ├── Controllers/
 
-# 
+│   ├── Data/
 
-# \## 7. Veritabanı Tasarımı
+│   │   └── Migrations/
 
-# 
+│   ├── Models/
 
-# Veritabanı Entity Framework Core Code First yaklaşımıyla oluşturulmuştur.
+│   ├── Services/
 
-# 
+│   ├── Views/
 
-# \### ER Diyagramı
+│   ├── wwwroot/
 
-# 
+│   ├── Program.cs
 
-# ```mermaid
+│   └── PatiCare.csproj
 
-# erDiagram
+├── docs/
 
-# &#x20;   AspNetUsers ||--o| Veterinerler : "veteriner profili"
+│   ├── screenshots/
 
-# &#x20;   AspNetUsers ||--o{ EvcilHayvanlar : "sahip olur"
+│   └── ER-Diagram.md
 
-# &#x20;   Klinikler ||--o{ KlinikCalismaSaatleri : "calisma saatleri"
+├── global.json
 
-# &#x20;   Veterinerler ||--o{ VeterinerCalismaSaatleri : "calisma saatleri"
+├── .gitignore
 
-# &#x20;   Veterinerler ||--o{ VeterinerHizmetler : "hizmet verir"
+└── README.md
 
-# &#x20;   Hizmetler ||--o{ VeterinerHizmetler : "atanir"
+```
 
-# &#x20;   EvcilHayvanlar ||--o{ Randevular : "randevu alir"
 
-# &#x20;   Veterinerler ||--o{ Randevular : "randevu yonetir"
 
-# &#x20;   Hizmetler ||--o{ Randevular : "secilir"
+## 7. Veritabanı Tasarımı
 
-# &#x20;   EvcilHayvanlar ||--o{ AsiKayitlari : "asi kayitlari"
 
-# &#x20;   Veterinerler ||--o{ AsiKayitlari : "asi uygular"
 
-# &#x20;   Randevular ||--o| MuayeneKayitlari : "muayene kaydi"
+Veritabanı Entity Framework Core Code First yaklaşımıyla oluşturulmuştur.
 
-# ```
 
-# 
 
-# \[Ayrıntılı ER Diyagramı](docs/ER-Diagram.md)
+### ER Diyagramı
 
-# 
 
-# Veritabanında bire bir, bire çok ve çoka çok ilişkiler bulunmaktadır.
 
-# 
+```mermaid
 
-# VeterinerHizmet tablosunda bileşik birincil anahtar kullanılmaktadır.
+erDiagram
 
-# 
+    AspNetUsers ||--o| Veterinerler : "veteriner profili"
 
-# İlişkili verilerin yanlışlıkla silinmesini önlemek için DeleteBehavior.Restrict uygulanmıştır.
+    AspNetUsers ||--o{ EvcilHayvanlar : "sahip olur"
 
-# 
+    Klinikler ||--o{ KlinikCalismaSaatleri : "calisma saatleri"
 
-# Tekrarlanan çalışma saatlerinin önlenmesi ve randevu sorgularının hızlandırılması amacıyla indeksler oluşturulmuştur.
+    Veterinerler ||--o{ VeterinerCalismaSaatleri : "calisma saatleri"
 
-# 
+    Veterinerler ||--o{ VeterinerHizmetler : "hizmet verir"
 
-# \## 8. Güvenlik ve Yetkilendirme
+    Hizmetler ||--o{ VeterinerHizmetler : "atanir"
 
-# 
+    EvcilHayvanlar ||--o{ Randevular : "randevu alir"
 
-# \- ASP.NET Core Identity ile kullanıcı yönetimi.
+    Veterinerler ||--o{ Randevular : "randevu yonetir"
 
-# \- Rol tabanlı yetkilendirme.
+    Hizmetler ||--o{ Randevular : "secilir"
 
-# \- Authentication ve Authorization mekanizmaları.
+    EvcilHayvanlar ||--o{ AsiKayitlari : "asi kayitlari"
 
-# \- Sunucu tarafında sahiplik kontrolü.
+    Veterinerler ||--o{ AsiKayitlari : "asi uygular"
 
-# \- IDOR riskine karşı kaynak erişim kontrolleri.
+    Randevular ||--o| MuayeneKayitlari : "muayene kaydi"
 
-# \- Anti-forgery token ile CSRF koruması.
+```
 
-# \- İstemci ve sunucu tarafı veri doğrulama.
 
-# \- Fotoğraf dosyalarında tür, boyut ve dosya imzası kontrolü.
 
-# \- Fotoğrafların korumalı dizinde saklanması.
+\[Ayrıntılı ER Diyagramı](docs/ER-Diagram.md)
 
-# \- Parolaların hash yöntemiyle saklanması.
 
-# \- Hassas yapılandırma bilgilerinin User Secrets ile yönetilmesi.
 
-# \- HTTPS kullanımı.
+Veritabanında bire bir, bire çok ve çoka çok ilişkiler bulunmaktadır.
 
-# 
 
-# Yerel veritabanı, yüklenen fotoğraflar ve gizli yapılandırma bilgileri GitHub deposuna dahil edilmemektedir.
 
-# 
+VeterinerHizmet tablosunda bileşik birincil anahtar kullanılmaktadır.
 
-# \## 9. REST API
 
-# 
 
-# REST API, uygulamanın belirli işlevlerine HTTP istekleri üzerinden erişim sağlamaktadır.
+İlişkili verilerin yanlışlıkla silinmesini önlemek için DeleteBehavior.Restrict uygulanmıştır.
 
-# 
 
-# API işlemlerinde DTO, LINQ, servis katmanı, veri doğrulama ve HTTP durum kodları kullanılmaktadır.
 
-# 
+Tekrarlanan çalışma saatlerinin önlenmesi ve randevu sorgularının hızlandırılması amacıyla indeksler oluşturulmuştur.
 
-# \### API Endpoint Listesi
 
-# 
 
-# | HTTP Method | Endpoint | Açıklama |
+## 8. Güvenlik ve Yetkilendirme
 
-# |---|---|---|
 
-# | GET | /api/hizmetler | Hizmetleri listeler |
 
-# | GET | /api/hizmetler/{id} | Hizmet detayını getirir |
+\- ASP.NET Core Identity ile kullanıcı yönetimi.
 
-# | GET | /api/veterinerler | Veterinerleri listeler |
+\- Rol tabanlı yetkilendirme.
 
-# | GET | /api/randevular | Yetkili randevuları listeler |
+\- Authentication ve Authorization mekanizmaları.
 
-# | GET | /api/randevular/{id} | Randevu detayını getirir |
+\- Sunucu tarafında sahiplik kontrolü.
 
-# | GET | /api/randevular/uygun-saatler | Uygun saatleri getirir |
+\- IDOR riskine karşı kaynak erişim kontrolleri.
 
-# | POST | /api/randevular | Yeni randevu oluşturur |
+\- Anti-forgery token ile CSRF koruması.
 
-# | PUT | /api/randevular/{id} | Randevu güncelleme işlemi |
+\- İstemci ve sunucu tarafı veri doğrulama.
 
-# | DELETE | /api/randevular/{id} | Randevu iptal işlemi |
+\- Fotoğraf dosyalarında tür, boyut ve dosya imzası kontrolü.
 
-# | GET | /api/asikayitlari | Yetkili aşı kayıtlarını listeler |
+\- Fotoğrafların korumalı dizinde saklanması.
 
-# | GET | /api/guvenlik/token | Anti-forgery token oluşturur |
+\- Parolaların hash yöntemiyle saklanması.
 
-# 
+\- Hassas yapılandırma bilgilerinin User Secrets ile yönetilmesi.
 
-# \### GET İstek Örneği
+\- HTTPS kullanımı.
 
-# 
 
-# ```http
 
-# GET /api/randevular
+Yerel veritabanı, yüklenen fotoğraflar ve gizli yapılandırma bilgileri GitHub deposuna dahil edilmemektedir.
 
-# ```
 
-# 
 
-# Başarılı istekte HTTP 200 OK durum kodu ve kullanıcının yetkisi kapsamındaki randevu verileri JSON formatında döndürülür.
+## 9. REST API
 
-# 
 
-# !\[REST API GET](docs/screenshots/16-rest-api-get.png)
 
-# 
+REST API, uygulamanın belirli işlevlerine HTTP istekleri üzerinden erişim sağlamaktadır.
 
-# \### POST İstek Örneği
 
-# 
 
-# ```http
+API işlemlerinde DTO, LINQ, servis katmanı, veri doğrulama ve HTTP durum kodları kullanılmaktadır.
 
-# POST /api/randevular
 
-# Content-Type: application/json
 
-# X-CSRF-TOKEN: <token>
+### API Endpoint Listesi
 
-# ```
 
-# 
 
-# ```json
+| HTTP Method | Endpoint | Açıklama |
+|---|---|---|
+| GET | /api/hizmetler | Hizmetleri listeler |
+| GET | /api/hizmetler/{id} | Hizmet detayını getirir |
+| GET | /api/veterinerler | Veterinerleri listeler |
+| GET | /api/randevular | Yetkili randevuları listeler |
+| GET | /api/randevular/{id} | Randevu detayını getirir |
+| GET | /api/randevular/uygun-saatler | Uygun saatleri getirir |
+| POST | /api/randevular | Yeni randevu oluşturur |
+| PUT | /api/randevular/{id} | Randevu güncelleme işlemi |
+| DELETE | /api/randevular/{id} | Randevu iptal işlemi |
+| GET | /api/asikayitlari | Yetkili aşı kayıtlarını listeler |
+| GET | /api/guvenlik/token | Anti-forgery token oluşturur |
 
-# {
 
-# &#x20; "evcilHayvanId": 1,
 
-# &#x20; "hizmetId": 1,
+### GET İstek Örneği
 
-# &#x20; "veterinerId": 3,
 
-# &#x20; "tarih": "2026-12-22",
 
-# &#x20; "saat": "10:00:00",
+```http
 
-# &#x20; "notlar": "REST API Documentation Test"
+GET /api/randevular
 
-# }
+```
 
-# ```
 
-# 
 
-# Örnek başarılı yanıt:
+Başarılı istekte HTTP 200 OK durum kodu ve kullanıcının yetkisi kapsamındaki randevu verileri JSON formatında döndürülür.
 
-# 
 
-# ```json
 
-# {
+!\[REST API GET](docs/screenshots/16-rest-api-get.png)
 
-# &#x20; "id": 8,
 
-# &#x20; "baslangicZamani": "2026-12-22T10:00:00",
 
-# &#x20; "bitisZamani": "2026-12-22T10:45:00",
+### POST İstek Örneği
 
-# &#x20; "ucret": 600,
 
-# &#x20; "durum": "OnayBekliyor"
 
-# }
+```http
 
-# ```
+POST /api/randevular
 
-# 
+Content-Type: application/json
 
-# HTTP Status: 201 Created
+X-CSRF-TOKEN: <token>
 
-# 
+```
 
-# Örnekteki kimlik numaraları, tarih, ücret ve saat bilgileri test verilerine bağlı olarak değişebilir.
 
-# 
 
-# !\[REST API POST](docs/screenshots/17-rest-api-post.png)
+```json
 
-# 
+{
 
-# \### Randevu Çakışma Kontrolü
+  "evcilHayvanId": 1,
 
-# 
+  "hizmetId": 1,
 
-# Aynı zaman aralığında çakışan randevu oluşturulması engellenmektedir.
+  "veterinerId": 3,
 
-# 
+  "tarih": "2026-12-22",
 
-# Örnek hata mesajı:
+  "saat": "10:00:00",
 
-# 
+  "notlar": "REST API Documentation Test"
 
-# ```text
+}
 
-# HTTP Status: 400
+```
 
-# Seçilen randevu saati uygun değildir.
 
-# ```
 
-# 
+Örnek başarılı yanıt:
 
-# !\[Randevu Çakışma Testi](docs/screenshots/18-rest-api-conflict.png)
 
-# 
 
-# \### HTTP Durum Kodları
+```json
 
-# 
+{
 
-# | Kod | Açıklama |
+  "id": 8,
 
-# |---|---|
+  "baslangicZamani": "2026-12-22T10:00:00",
 
-# | 200 | Başarılı istek |
+  "bitisZamani": "2026-12-22T10:45:00",
 
-# | 201 | Yeni kayıt oluşturuldu |
+  "ucret": 600,
 
-# | 400 | Geçersiz istek veya iş kuralı ihlali |
+  "durum": "OnayBekliyor"
 
-# | 401 | Kimlik doğrulama gerekli |
+}
 
-# | 403 | Erişim yetkisi bulunmuyor |
+```
 
-# | 404 | İlgili kaynak bulunamadı |
 
-# | 409 | Veritabanı işlemi çakışması |
 
-# 
+HTTP Status: 201 Created
 
-# \## 10. Model Context Protocol (MCP)
 
-# 
 
-# Projede ModelContextProtocol.AspNetCore kullanılarak MCP sunucusu oluşturulmuştur.
+Örnekteki kimlik numaraları, tarih, ücret ve saat bilgileri test verilerine bağlı olarak değişebilir.
 
-# 
 
-# MCP araçları, uygulamanın servis katmanı üzerinden veri okuma ve yazma işlemleri gerçekleştirmektedir.
 
-# 
+!\[REST API POST](docs/screenshots/17-rest-api-post.png)
 
-# \### MCP Endpoint
 
-# 
 
-# ```text
+### Randevu Çakışma Kontrolü
 
-# https://localhost:7162/mcp
 
-# ```
 
-# 
+Aynı zaman aralığında çakışan randevu oluşturulması engellenmektedir.
 
-# \### MCP Araçları
 
-# 
 
-# | Araç | İşlem Türü | Açıklama |
+Örnek hata mesajı:
 
-# |---|---|---|
 
-# | uygun\_saatler | Read | Veteriner ve hizmet için uygun randevu saatlerini getirir |
 
-# | asi\_takvimi | Read | Üyenin kendi hayvanına ait aşı kayıtlarını getirir |
+```text
 
-# | randevu\_olustur | Write | İş kurallarını kontrol ederek yeni randevu oluşturur |
+HTTP Status: 400
 
-# 
+Seçilen randevu saati uygun değildir.
 
-# \### MCP Güvenliği
+```
 
-# 
 
-# \- Kimlik doğrulama zorunludur.
 
-# \- Üye rolü kontrol edilmektedir.
+!\[Randevu Çakışma Testi](docs/screenshots/18-rest-api-conflict.png)
 
-# \- Kullanıcı kimliği oturum üzerinden belirlenmektedir.
 
-# \- Evcil hayvan sahipliği kontrol edilmektedir.
 
-# \- POST isteklerinde anti-forgery token doğrulanmaktadır.
+### HTTP Durum Kodları
 
-# \- Origin kontrolü uygulanmaktadır.
 
-# \- Randevu oluşturma işlemleri ortak servis katmanından yürütülmektedir.
 
-# 
+| Kod | Açıklama |
+|---|---|
+| 200 | Başarılı istek |
+| 201 | Yeni kayıt oluşturuldu |
+| 400 | Geçersiz istek veya iş kuralı ihlali |
+| 401 | Kimlik doğrulama gerekli |
+| 403 | Erişim yetkisi bulunmuyor |
+| 404 | İlgili kaynak bulunamadı |
+| 409 | Veritabanı işlemi çakışması |
 
-# \### MCP Test İstemcisi
 
-# 
 
-# MCP araçlarının test edilmesi amacıyla tarayıcı tabanlı bir test istemcisi geliştirilmiştir.
+## 10. Model Context Protocol (MCP)
 
-# 
 
-# ```text
 
-# https://localhost:7162/mcp-test.html
+Projede ModelContextProtocol.AspNetCore kullanılarak MCP sunucusu oluşturulmuştur.
 
-# ```
 
-# 
 
-# Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla giriş yapılması gerekmektedir.
+MCP araçları, uygulamanın servis katmanı üzerinden veri okuma ve yazma işlemleri gerçekleştirmektedir.
 
-# 
 
-# İstemcideki örnek hayvan, hizmet ve veteriner kimlikleri mevcut test verilerine göre düzenlenmelidir.
 
-# 
+### MCP Endpoint
 
-# \### MCP Bağlantısı
 
-# 
 
-# !\[MCP Bağlantısı](docs/screenshots/19-mcp-connection.png)
+```text
 
-# 
+https://localhost:7162/mcp
 
-# \### MCP Araç Listesi
+```
 
-# 
 
-# !\[MCP Tools](docs/screenshots/20-mcp-tools.png)
 
-# 
+### MCP Araçları
 
-# \### Uygun Saatler
 
-# 
 
-# !\[MCP Uygun Saatler](docs/screenshots/21-mcp-available-times.png)
+| Araç | İşlem Türü | Açıklama |
+|---|---|---|
+| uygun\_saatler | Read | Veteriner ve hizmet için uygun randevu saatlerini getirir |
+| asi\_takvimi | Read | Üyenin kendi hayvanına ait aşı kayıtlarını getirir |
+| randevu\_olustur | Write | İş kurallarını kontrol ederek yeni randevu oluşturur |
 
-# 
 
-# \### Aşı Takvimi
 
-# 
+### MCP Güvenliği
 
-# !\[MCP Aşı Takvimi](docs/screenshots/22-mcp-vaccination-calendar.png)
 
-# 
 
-# \### Randevu Oluşturma
+\- Kimlik doğrulama zorunludur.
 
-# 
+\- Üye rolü kontrol edilmektedir.
 
-# !\[MCP Randevu Oluşturma](docs/screenshots/23-mcp-create-appointment.png)
+\- Kullanıcı kimliği oturum üzerinden belirlenmektedir.
 
-# 
+\- Evcil hayvan sahipliği kontrol edilmektedir.
 
-# \## 11. Uygulama Ekran Görüntüleri
+\- POST isteklerinde anti-forgery token doğrulanmaktadır.
 
-# 
+\- Origin kontrolü uygulanmaktadır.
 
-# \### Ana Sayfa
+\- Randevu oluşturma işlemleri ortak servis katmanından yürütülmektedir.
 
-# 
 
-# !\[Ana Sayfa](docs/screenshots/01-homepage.png)
 
-# 
+### MCP Test İstemcisi
 
-# \### Giriş Yap
 
-# 
 
-# !\[Giriş Yap](docs/screenshots/02-login.png)
+MCP araçlarının test edilmesi amacıyla tarayıcı tabanlı bir test istemcisi geliştirilmiştir.
 
-# 
 
-# \### Kayıt Ol
 
-# 
+```text
 
-# !\[Kayıt Ol](docs/screenshots/03-register.png)
+https://localhost:7162/mcp-test.html
 
-# 
+```
 
-# \### Yönetim Paneli
 
-# 
 
-# !\[Yönetim Paneli](docs/screenshots/04-admin-dashboard.png)
+Test istemcisi yerel geliştirme ortamında kullanılmaktadır. Üye hesabıyla giriş yapılması gerekmektedir.
 
-# 
 
-# \### Klinik Yönetimi
 
-# 
+İstemcideki örnek hayvan, hizmet ve veteriner kimlikleri mevcut test verilerine göre düzenlenmelidir.
 
-# !\[Klinik Yönetimi](docs/screenshots/05-clinic-management.png)
 
-# 
 
-# \### Klinik Çalışma Saatleri
+### MCP Bağlantısı
 
-# 
 
-# !\[Klinik Çalışma Saatleri](docs/screenshots/06-clinic-working-hours.png)
 
-# 
+!\[MCP Bağlantısı](docs/screenshots/19-mcp-connection.png)
 
-# \### Hizmet Yönetimi
 
-# 
 
-# !\[Hizmet Yönetimi](docs/screenshots/07-service-management.png)
+### MCP Araç Listesi
 
-# 
 
-# \### Veteriner Yönetimi
 
-# 
+!\[MCP Tools](docs/screenshots/20-mcp-tools.png)
 
-# !\[Veteriner Yönetimi](docs/screenshots/08-veterinarian-management.png)
 
-# 
 
-# \### Veteriner Hizmetleri
+### Uygun Saatler
 
-# 
 
-# !\[Veteriner Hizmetleri](docs/screenshots/09-veterinarian-services.png)
 
-# 
+!\[MCP Uygun Saatler](docs/screenshots/21-mcp-available-times.png)
 
-# \### Veteriner Çalışma Saatleri
 
-# 
 
-# !\[Veteriner Çalışma Saatleri](docs/screenshots/10-veterinarian-working-hours.png)
+### Aşı Takvimi
 
-# 
 
-# \### Evcil Hayvan Yönetimi
 
-# 
+!\[MCP Aşı Takvimi](docs/screenshots/22-mcp-vaccination-calendar.png)
 
-# !\[Evcil Hayvan Yönetimi](docs/screenshots/11-pet-management.png)
 
-# 
 
-# \### Randevu Oluşturma
+### Randevu Oluşturma
 
-# 
 
-# !\[Randevu Oluşturma](docs/screenshots/12-appointment-create.png)
 
-# 
+!\[MCP Randevu Oluşturma](docs/screenshots/23-mcp-create-appointment.png)
 
-# \### Randevu Yönetimi
 
-# 
 
-# !\[Randevu Yönetimi](docs/screenshots/13-appointment-management.png)
+## 11. Uygulama Ekran Görüntüleri
 
-# 
 
-# \### Aşı Kayıtları
 
-# 
+### Ana Sayfa
 
-# !\[Aşı Kayıtları](docs/screenshots/14-vaccination-records.png)
 
-# 
 
-# \### Muayene Kayıtları
+!\[Ana Sayfa](docs/screenshots/01-homepage.png)
 
-# 
 
-# !\[Muayene Kayıtları](docs/screenshots/15-examination-records.png)
 
-# 
+### Giriş Yap
 
-# \## 12. Kurulum ve Çalıştırma
 
-# 
 
-# \### Gereksinimler
+!\[Giriş Yap](docs/screenshots/02-login.png)
 
-# 
 
-# \- .NET 10 SDK
 
-# \- Git
+### Kayıt Ol
 
-# \- Visual Studio veya uygun bir kod editörü
 
-# \- EF Core CLI aracı
 
-# 
+!\[Kayıt Ol](docs/screenshots/03-register.png)
 
-# \### 1. Projeyi Klonlama
 
-# 
 
-# ```bash
+### Yönetim Paneli
 
-# git clone https://github.com/BusraCuma22/paticare-veteriner-klinigi.git
 
-# cd paticare-veteriner-klinigi/PatiCare
 
-# ```
+!\[Yönetim Paneli](docs/screenshots/04-admin-dashboard.png)
 
-# 
 
-# \### 2. Paketleri Yükleme
 
-# 
+### Klinik Yönetimi
 
-# ```bash
 
-# dotnet restore
 
-# ```
+!\[Klinik Yönetimi](docs/screenshots/05-clinic-management.png)
 
-# 
 
-# \### 3. EF Core CLI Kurulumu
 
-# 
+### Klinik Çalışma Saatleri
 
-# Araç daha önce kurulmamışsa:
 
-# 
 
-# ```bash
+!\[Klinik Çalışma Saatleri](docs/screenshots/06-clinic-working-hours.png)
 
-# dotnet tool install --global dotnet-ef --version 10.\*
 
-# ```
 
-# 
+### Hizmet Yönetimi
 
-# \### 4. Geliştirme Sertifikası
 
-# 
 
-# ```bash
+!\[Hizmet Yönetimi](docs/screenshots/07-service-management.png)
 
-# dotnet dev-certs https --trust
 
-# ```
 
-# 
+### Veteriner Yönetimi
 
-# \### 5. Admin Hesabı Yapılandırması
 
-# 
 
-# Yönetici hesabı bilgileri güvenlik nedeniyle kaynak kod içerisinde saklanmamaktadır.
+!\[Veteriner Yönetimi](docs/screenshots/08-veterinarian-management.png)
 
-# 
 
-# User Secrets kullanılarak yerel ortamda yapılandırılmalıdır.
 
-# 
+### Veteriner Hizmetleri
 
-# ```bash
 
-# dotnet user-secrets set "AdminSettings:Email" "ADMIN\_EMAIL"
 
-# dotnet user-secrets set "AdminSettings:Password" "ADMIN\_PASSWORD"
+!\[Veteriner Hizmetleri](docs/screenshots/09-veterinarian-services.png)
 
-# dotnet user-secrets set "AdminSettings:Ad" "Sistem"
 
-# dotnet user-secrets set "AdminSettings:Soyad" "Yöneticisi"
 
-# ```
+### Veteriner Çalışma Saatleri
 
-# 
 
-# ADMIN\_EMAIL ve ADMIN\_PASSWORD alanları ders kapsamında belirlenen yönetici bilgileriyle değiştirilmelidir.
 
-# 
+!\[Veteriner Çalışma Saatleri](docs/screenshots/10-veterinarian-working-hours.png)
 
-# \### 6. Veritabanını Oluşturma
 
-# 
 
-# ```bash
+### Evcil Hayvan Yönetimi
 
-# dotnet ef database update
 
-# ```
 
-# 
+!\[Evcil Hayvan Yönetimi](docs/screenshots/11-pet-management.png)
 
-# \### 7. Projeyi Derleme
 
-# 
 
-# ```bash
+### Randevu Oluşturma
 
-# dotnet build
 
-# ```
 
-# 
+!\[Randevu Oluşturma](docs/screenshots/12-appointment-create.png)
 
-# \### 8. Projeyi Çalıştırma
 
-# 
 
-# ```bash
+### Randevu Yönetimi
 
-# dotnet run --launch-profile https
 
-# ```
 
-# 
+!\[Randevu Yönetimi](docs/screenshots/13-appointment-management.png)
 
-# Geliştirme ortamındaki uygulama adresi:
 
-# 
 
-# ```text
+### Aşı Kayıtları
 
-# https://localhost:7162
 
-# ```
 
-# 
+!\[Aşı Kayıtları](docs/screenshots/14-vaccination-records.png)
 
-# Uygulama ilk çalıştırıldığında roller ve yapılandırılmış yönetici hesabı oluşturulur.
 
-# 
 
-# Yeni kurulumda test verileri bulunmayabilir. Yönetim paneli üzerinden klinik, hizmet, veteriner ve çalışma saatleri oluşturulmalıdır. Üye hesabıyla evcil hayvan eklenerek randevu işlemleri test edilebilir.
+### Muayene Kayıtları
 
-# 
 
-# \## 13. Test Senaryoları
 
-# 
+!\[Muayene Kayıtları](docs/screenshots/15-examination-records.png)
 
-# Geliştirme sürecinde aşağıdaki senaryolar test edilmiştir:
 
-# 
 
-# | Test Senaryosu | Beklenen Sonuç |
+## 12. Kurulum ve Çalıştırma
 
-# |---|---|
 
-# | Kullanıcı kaydı | Üye hesabının oluşturulması |
 
-# | Kullanıcı girişi | Başarılı kimlik doğrulama |
+### Gereksinimler
 
-# | Yetkisiz yönetim paneli erişimi | Erişimin engellenmesi |
 
-# | Hizmet CRUD işlemleri | Geçerli kayıtların yönetilmesi |
 
-# | Veteriner yönetimi | Veteriner hesabının oluşturulması ve düzenlenmesi |
+\- .NET 10 SDK
 
-# | Geçersiz çalışma saatleri | Hatalı kaydın engellenmesi |
+\- Git
 
-# | Evcil hayvan CRUD işlemleri | Kullanıcının kendi hayvanlarını yönetmesi |
+\- Visual Studio veya uygun bir kod editörü
 
-# | Geçersiz fotoğraf yükleme | Dosyanın reddedilmesi |
+\- EF Core CLI aracı
 
-# | Başka üyeye ait hayvana erişim | Erişimin engellenmesi |
 
-# | Randevu oluşturma | Uygun randevunun kaydedilmesi |
 
-# | Randevu çakışması | Yeni randevunun reddedilmesi |
+### 1. Projeyi Klonlama
 
-# | REST API GET | Yetkili verilerin döndürülmesi |
 
-# | REST API POST | HTTP 201 yanıtı |
 
-# | MCP bağlantısı | Başarılı bağlantı |
+```bash
 
-# | MCP araç listeleme | Üç aracın görüntülenmesi |
+git clone https://github.com/BusraCuma22/paticare-veteriner-klinigi.git
 
-# | MCP uygun saatler | Uygun saatlerin döndürülmesi |
+cd paticare-veteriner-klinigi/PatiCare
 
-# | MCP aşı takvimi | Yetkili aşı verilerinin döndürülmesi |
+```
 
-# | MCP randevu oluşturma | Yeni randevunun kaydedilmesi |
 
-# 
 
-# \## 14. Proje Sınırlamaları
+### 2. Paketleri Yükleme
 
-# 
 
-# \- Sistem tek klinik yönetimi için tasarlanmıştır.
 
-# \- SQLite yerel veritabanı kullanılmaktadır.
+```bash
 
-# \- Gerçek e-posta gönderim servisi yapılandırılmamıştır.
+dotnet restore
 
-# \- E-posta tabanlı parola sıfırlama işlevi aktif değildir.
+```
 
-# \- MCP test istemcisi yerel geliştirme ve test amacıyla hazırlanmıştır.
 
-# \- Ekran görüntülerinde örnek test verileri kullanılmaktadır.
 
-# 
+### 3. EF Core CLI Kurulumu
 
-# \## 15. Sürüm Kontrolü
 
-# 
 
-# Projenin geliştirme sürecinde Git ve GitHub kullanılmıştır.
+Araç daha önce kurulmamışsa:
 
-# 
 
-# Geliştirme aşamaları düzenli commit işlemleriyle kayıt altına alınmıştır.
 
-# 
+```bash
 
-# \[Commit Geçmişi](https://github.com/BusraCuma22/paticare-veteriner-klinigi/commits/main/)
+dotnet tool install --global dotnet-ef --version 10.\*
 
-# 
+```
 
-# \## 16. Kaynaklar
 
-# 
 
-# \- \[ASP.NET Core Documentation](https://learn.microsoft.com/aspnet/core/)
+### 4. Geliştirme Sertifikası
 
-# \- \[Entity Framework Core Documentation](https://learn.microsoft.com/ef/core/)
 
-# \- \[ASP.NET Core Identity](https://learn.microsoft.com/aspnet/core/security/authentication/identity)
 
-# \- \[SQLite Documentation](https://www.sqlite.org/docs.html)
+```bash
 
-# \- \[Bootstrap Documentation](https://getbootstrap.com/docs/5.3/)
+dotnet dev-certs https --trust
 
-# \- \[Model Context Protocol](https://modelcontextprotocol.io/)
+```
 
-# \- \[MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk)
 
-# \- \[Git Documentation](https://git-scm.com/doc)
 
-# \- \[Mermaid Documentation](https://mermaid.js.org/)
+### 5. Admin Hesabı Yapılandırması
 
-# 
 
-# \## 17. Sonuç
 
-# 
+Yönetici hesabı bilgileri güvenlik nedeniyle kaynak kod içerisinde saklanmamaktadır.
 
-# PatiCare projesi, veteriner kliniklerinin temel yönetim süreçlerini tek bir web uygulamasında birleştirmektedir.
 
-# 
 
-# Proje kapsamında MVC mimarisi, ilişkisel veritabanı tasarımı, servis katmanı, kullanıcı yetkilendirmesi, CRUD işlemleri, REST API ve MCP entegrasyonu uygulanmıştır.
+User Secrets kullanılarak yerel ortamda yapılandırılmalıdır.
 
-# 
 
-# \---
 
-# 
+```bash
 
-# \*\*Geliştirici:\*\* Büşra Cuma
+dotnet user-secrets set "AdminSettings:Email" "ADMIN\_EMAIL"
 
-# 
+dotnet user-secrets set "AdminSettings:Password" "ADMIN\_PASSWORD"
 
-# \*\*Öğrenci Numarası:\*\* b221210552
+dotnet user-secrets set "AdminSettings:Ad" "Sistem"
 
-# 
+dotnet user-secrets set "AdminSettings:Soyad" "Yöneticisi"
 
-# \*\*Proje:\*\* PatiCare – Veteriner Kliniği Randevu ve Hasta Takip Sistemi
+```
 
-# 
 
-# \*\*2026 – Web Programlama Dersi\*\*
+
+ADMIN\_EMAIL ve ADMIN\_PASSWORD alanları ders kapsamında belirlenen yönetici bilgileriyle değiştirilmelidir.
+
+
+
+### 6. Veritabanını Oluşturma
+
+
+
+```bash
+
+dotnet ef database update
+
+```
+
+
+
+### 7. Projeyi Derleme
+
+
+
+```bash
+
+dotnet build
+
+```
+
+
+
+### 8. Projeyi Çalıştırma
+
+
+
+```bash
+
+dotnet run --launch-profile https
+
+```
+
+
+
+Geliştirme ortamındaki uygulama adresi:
+
+
+
+```text
+
+https://localhost:7162
+
+```
+
+
+
+Uygulama ilk çalıştırıldığında roller ve yapılandırılmış yönetici hesabı oluşturulur.
+
+
+
+Yeni kurulumda test verileri bulunmayabilir. Yönetim paneli üzerinden klinik, hizmet, veteriner ve çalışma saatleri oluşturulmalıdır. Üye hesabıyla evcil hayvan eklenerek randevu işlemleri test edilebilir.
+
+
+
+## 13. Test Senaryoları
+
+
+
+Geliştirme sürecinde aşağıdaki senaryolar test edilmiştir:
+
+
+
+| Test Senaryosu | Beklenen Sonuç |
+|---|---|
+| Kullanıcı kaydı | Üye hesabının oluşturulması |
+| Kullanıcı girişi | Başarılı kimlik doğrulama |
+| Yetkisiz yönetim paneli erişimi | Erişimin engellenmesi |
+| Hizmet CRUD işlemleri | Geçerli kayıtların yönetilmesi |
+| Veteriner yönetimi | Veteriner hesabının oluşturulması ve düzenlenmesi |
+| Geçersiz çalışma saatleri | Hatalı kaydın engellenmesi |
+| Evcil hayvan CRUD işlemleri | Kullanıcının kendi hayvanlarını yönetmesi |
+| Geçersiz fotoğraf yükleme | Dosyanın reddedilmesi |
+| Başka üyeye ait hayvana erişim | Erişimin engellenmesi |
+| Randevu oluşturma | Uygun randevunun kaydedilmesi |
+| Randevu çakışması | Yeni randevunun reddedilmesi |
+| REST API GET | Yetkili verilerin döndürülmesi |
+| REST API POST | HTTP 201 yanıtı |
+| MCP bağlantısı | Başarılı bağlantı |
+| MCP araç listeleme | Üç aracın görüntülenmesi |
+| MCP uygun saatler | Uygun saatlerin döndürülmesi |
+| MCP aşı takvimi | Yetkili aşı verilerinin döndürülmesi |
+| MCP randevu oluşturma | Yeni randevunun kaydedilmesi |
+
+
+
+## 14. Proje Sınırlamaları
+
+
+
+\- Sistem tek klinik yönetimi için tasarlanmıştır.
+
+\- SQLite yerel veritabanı kullanılmaktadır.
+
+\- Gerçek e-posta gönderim servisi yapılandırılmamıştır.
+
+\- E-posta tabanlı parola sıfırlama işlevi aktif değildir.
+
+\- MCP test istemcisi yerel geliştirme ve test amacıyla hazırlanmıştır.
+
+\- Ekran görüntülerinde örnek test verileri kullanılmaktadır.
+
+
+
+## 15. Sürüm Kontrolü
+
+
+
+Projenin geliştirme sürecinde Git ve GitHub kullanılmıştır.
+
+
+
+Geliştirme aşamaları düzenli commit işlemleriyle kayıt altına alınmıştır.
+
+
+
+\[Commit Geçmişi](https://github.com/BusraCuma22/paticare-veteriner-klinigi/commits/main/)
+
+
+
+## 16. Kaynaklar
+
+
+
+\- \[ASP.NET Core Documentation](https://learn.microsoft.com/aspnet/core/)
+
+\- \[Entity Framework Core Documentation](https://learn.microsoft.com/ef/core/)
+
+\- \[ASP.NET Core Identity](https://learn.microsoft.com/aspnet/core/security/authentication/identity)
+
+\- \[SQLite Documentation](https://www.sqlite.org/docs.html)
+
+\- \[Bootstrap Documentation](https://getbootstrap.com/docs/5.3/)
+
+\- \[Model Context Protocol](https://modelcontextprotocol.io/)
+
+\- \[MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk)
+
+\- \[Git Documentation](https://git-scm.com/doc)
+
+\- \[Mermaid Documentation](https://mermaid.js.org/)
+
+
+
+## 17. Sonuç
+
+
+
+PatiCare projesi, veteriner kliniklerinin temel yönetim süreçlerini tek bir web uygulamasında birleştirmektedir.
+
+
+
+Proje kapsamında MVC mimarisi, ilişkisel veritabanı tasarımı, servis katmanı, kullanıcı yetkilendirmesi, CRUD işlemleri, REST API ve MCP entegrasyonu uygulanmıştır.
+
+
+
+\---
+
+
+
+\*\*Geliştirici:\*\* Büşra Cuma
+
+
+
+\*\*Öğrenci Numarası:\*\* b221210552
+
+
+
+\*\*Proje:\*\* PatiCare – Veteriner Kliniği Randevu ve Hasta Takip Sistemi
+
+
+
+\*\*2026 – Web Programlama Dersi\*\*
+
+
+
 
